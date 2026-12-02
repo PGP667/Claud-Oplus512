@@ -11,7 +11,8 @@ class Nim:
         winner (int | None): The winning player (0 or 1), or None if game is ongoing.
     """
 
-    def __init__(self, initial_matches: int = 10):
+    def __init__(self,
+                 initial_matches: int = 10):
         """Initialize the Nim game.
 
         Args:
@@ -60,7 +61,8 @@ class Nim:
             possible_moves
         ]
 
-    def play(self, choice: int):
+    def play(self,
+             choice: int):
         """Make a move by removing a specified number of matches.
 
         Args:

@@ -1,7 +1,7 @@
-"""Comparaison reproductible des rôles avec résultats et paramètres sauvegardés.
+"""Compare training roles reproducibly and save results with their parameters.
 
-Exemple : python experiments.py --runs 10 --episodes 5000
-Les fichiers sont écrits dans un nouveau sous-dossier de results/ à chaque essai.
+Example: ``python experiments.py --runs 10 --episodes 5000``.
+Each run is written to a new subdirectory of ``results/``.
 """
 
 import argparse
@@ -22,20 +22,56 @@ from training import evaluate, policy_quality, solve_nim, train, validate
 ROOT = Path(__file__).resolve().parent
 
 
-def write_csv(path, rows):
+def write_csv(path,
+              rows):
+    """Write dictionaries with a shared schema to a UTF-8 CSV file.
+
+    Args:
+        path: Destination path for the CSV file.
+        rows: Non-empty sequence of dictionaries to serialize.
+    """
     with path.open('w', newline='', encoding='utf-8') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+
         writer.writeheader()
         writer.writerows(rows)
 
 
-def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
-                   learning_rate=0.1, runs=10, seed=0, opponent="random",
+def run_comparison(matches=8,
+                   episodes=5000,
+                   eval_episodes=1000,
+                   learning_rate=0.1,
+                   runs=10,
+                   seed=0,
+                   opponent="random",
                    output_dir=None):
+    """Train and evaluate fixed-role and alternating-role agents repeatedly.
+
+    Each run is saved in a uniquely named directory with its configuration,
+    source snapshot, per-policy measurements, and aggregated summary.
+
+    Args:
+        matches: Initial number of matches in each game.
+        episodes: Training games per run and training mode.
+        eval_episodes: Games used for each evaluation condition.
+        learning_rate: Positive step size used by the REINFORCE agents.
+        runs: Number of independently seeded repetitions.
+        seed: Base seed; each repetition uses the next integer seed.
+        opponent: Training opponent, either ``"random"`` or ``"optimal"``.
+        output_dir: Parent directory for results; defaults to the project results folder.
+
+    Returns:
+        Path to the directory containing this comparison's outputs.
+
+    Raises:
+        ValueError: If the game, episode, opponent, agent, or run parameters are invalid.
+    """
     validate(matches, episodes, opponent, 0)
     validate(matches, eval_episodes, opponent, 0)
+
     if type(runs) is not int or runs < 1:
         raise ValueError("Le nombre de répétitions doit être positif.")
+
     ReinforceAgent(learning_rate, seed)  # Vérifier avant de créer les fichiers.
     created = datetime.now(timezone.utc)
     run_id = created.strftime('%Y%m%dT%H%M%S_%fZ') + '_' + uuid4().hex[:8]
@@ -45,6 +81,7 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
 
     config = dict(matches=matches, episodes=episodes, eval_episodes=eval_episodes,
                   learning_rate=learning_rate, runs=runs, seed=seed, opponent=opponent)
+
     metadata = {
         'run_id': run_id, 'created_at_utc': created.isoformat(),
         'status': 'running', 'parameters': config,
@@ -66,6 +103,7 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
             ['git', 'status', '--short'], cwd=ROOT, text=True)
     except (OSError, subprocess.CalledProcessError):
         metadata['git_head'] = None
+
     # La révision Git ne suffit pas pour des fichiers modifiés/non suivis.
     # Une copie exacte du code exécuté accompagne les données du rapport.
     snapshot = folder / 'source'
@@ -77,22 +115,29 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         metadata['source_sha256'][name] = hashlib.sha256(data).hexdigest()
+
     meta_path = folder / 'metadata.json'
     meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n')
 
     measurements, policies = [], []
     reference = solve_nim(matches)
+
     for repetition in range(runs):
         training_seed = seed + repetition
+
         for mode in ('fixed', 'alternate'):
             agent = ReinforceAgent(learning_rate, training_seed)
+
             for phase in ('before', 'after'):
                 elapsed = 0.0
+
                 if phase == 'after':
                     start = perf_counter()
                     train(agent, matches, episodes, opponent, 0, alternate=mode == 'alternate')
                     elapsed = perf_counter() - start
+
                 quality = policy_quality(agent, matches)
+
                 for player in (0, 1):
                     for evaluation_opponent in ('random', 'optimal'):
                         evaluation_seed = training_seed + 1000000
@@ -111,6 +156,7 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
                             evaluation_seed=evaluation_seed, evaluation_episodes=eval_episodes,
                             wins=round(rate * eval_episodes), win_rate=rate,
                             policy_quality=quality, training_seconds=elapsed))
+
                 if phase == 'after':
                     for n in range(1, matches + 1):
                         probabilities = agent.probabilities(n, [a for a in (1, 2) if a <= n])
@@ -122,12 +168,15 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
                                 visits=agent.visits.get(n, 0),
                                 winning_state=bool(reference[n]),
                                 winning_action=action in reference[n]))
+
             # Sauvegarde après chaque agent, même si un essai ultérieur est interrompu.
             write_csv(folder / 'measurements.csv', measurements)
             write_csv(folder / 'policies.csv', policies)
+
         print(f"Répétition {repetition + 1}/{runs} terminée (graine {training_seed}).", flush=True)
 
     summaries = []
+
     for mode in ('fixed', 'alternate'):
         for phase in ('before', 'after'):
             for player in (0, 1):
@@ -142,9 +191,11 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
                         mean_win_rate=mean(rates),
                         std_win_rate=stdev(rates) if runs > 1 else '',
                         mean_policy_quality=mean(row['policy_quality'] for row in selected)))
+
     write_csv(folder / 'summary.csv', summaries)
     metadata['status'] = 'complete'
     meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n')
+
     print('\nMoyennes après entraînement (victoires ; rôles séparés) :')
     for row in summaries:
         if row['phase'] == 'after':
@@ -155,6 +206,7 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
 
 
 def main():
+    """Parse experiment options and run the requested comparison."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--matches', type=int, default=8)
     parser.add_argument('--episodes', type=int, default=5000)

@@ -13,7 +13,12 @@ class ExperimentTests(unittest.TestCase):
     def test_alternation_and_reward_use_actual_seat(self):
         agent = ReinforceAgent()
         players = []
-        def fake_episode(agent, matches, opponent, player, rng, reference):
+        def fake_episode(agent,
+                         matches,
+                         opponent,
+                         player,
+                         rng,
+                         reference):
             players.append(player)
             return player, []  # L'IA gagne, quelle que soit sa place.
         with patch('training.play_episode', side_effect=fake_episode), \
