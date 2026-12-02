@@ -1,7 +1,59 @@
 # Claud-Oplus512 — IA pour le jeu de Nim
 
-Première version de **REINFORCE tabulaire**, sans réseau de neurones et sans
-bibliothèque externe. Python 3.9 ou plus récent suffit.
+Agent **REINFORCE tabulaire** pour Nim, Chomp et le morpion. L’agent et les
+sessions fonctionnent avec Python 3.9 ou plus récent et sa bibliothèque standard.
+Le notebook utilise également Pillow et un noyau Jupyter.
+
+## Choisir un jeu et un mode
+
+```bash
+python main.py play --game nim --matches 25 --removals 1 2 3 --mode self-play --alternate --rounds 5000 --eval-games 200
+python main.py play --game chomp --rows 2 --columns 3 --mode self-play --alternate --rounds 5000 --eval-games 200
+python main.py play --game morpion --mode self-play --alternate --rounds 5000 --eval-games 200
+python main.py play --game chomp --mode human --agent-player 1 --rounds 3 --pretrain 1000 --learn-human --watch
+```
+
+Le mode `self-play` entraîne deux agents distincts. Avec `--alternate`, ils
+échangent leurs places à chaque partie. Le mode `random` entraîne un seul
+agent contre un adversaire uniforme. Le mode `optimal` utilise le calcul
+exact des coups gagnants pour Nim, y compris avec des retraits personnalisés.
+En mode `human`, `--pretrain` lance un entraînement préalable contre le
+hasard et `--learn-human` active la mise à jour après les parties humaines.
+Au morpion et à Chomp, les coups humains sont saisis sous la forme
+`ligne colonne`, en commençant à 1. À Chomp, la case (1, 1) est empoisonnée.
+À Nim, le joueur qui ne peut plus effectuer de retrait légal perd.
+
+Les agents reçoivent +1 pour une victoire, −1 pour une défaite et 0 pour un
+match nul. Ils apprennent chacun à partir de leurs propres décisions. Une
+nouvelle session initialise de nouvelles tables, adaptées au jeu et à sa
+configuration.
+
+`--eval-games` mesure chaque agent avant et après les parties de la session
+contre un adversaire aléatoire fixe, dans les deux rôles et avec une politique
+figée. En mode humain, l'évaluation « avant » intervient après le préentraînement
+éventuel. Les victoires, les nuls et les défaites sont écrits séparément dans
+le journal. Pour comparer plusieurs configurations, conserver les mêmes
+paramètres d'évaluation et répéter avec les mêmes graines.
+
+Chaque exécution conserve `session.jsonl` et `arbre.html` sous
+`results/sessions/`. La page affiche la politique finale et permet de revenir
+à la vue initiale ou de télécharger le SVG affiché. L'arbre montre quatre
+coups en profondeur par défaut. Utilise `--tree-depth 8` pour voir plus loin
+et active « Taille réelle » pour lire un arbre dense. En mode humain, la page
+`arbre-en-direct.html` suit les parties. `--watch` met en pause les coups
+automatiques pour lire l'arbre. En mode automatique, cette option suit la
+dernière partie de la session. Les positions de Chomp et du morpion sont
+affichées en gris dans l'arbre, car la référence exacte du projet porte sur Nim.
+
+### Organisation du code
+
+- `games/rules.py` décrit les états, les coups, les transitions et les résultats de chaque jeu.
+- `agents/reinforce.py` apprend sur des états et des coups hachables, indépendamment du jeu.
+- `play_session.py` gère les agents, les adversaires, les récompenses, l'évaluation et les journaux.
+- `move_tree.py` expose `build_game_tree(jeu, état, policy=...)` et `write_svg` pour visualiser tout jeu qui suit le contrat `Game`.
+
+Les commandes historiques de Nim et `experiments.py` restent disponibles
+pour reproduire la comparaison déjà utilisée dans le rapport.
 
 ## Lancer une expérience
 
@@ -67,6 +119,85 @@ Les progrès du mode humain restent en mémoire jusqu'à la fermeture du program
 Pour le rapport, il reste à relever quelques parties, en indiquant qui commence,
 la position initiale, les coups et le résultat.
 
+## Journaux de session
+
+Chaque lancement valide de `main.py` crée son propre dossier sous
+`results/sessions/`. Le chemin de `session.jsonl` s'affiche au démarrage.
+L'option `--log-dir` permet de choisir le dossier parent.
+
+- `session_start` contient le mode, les paramètres (allumettes, parties,
+  adversaire, rôles, taux d'apprentissage et graines) et l'heure de départ.
+- `game` indique le vainqueur, la place de l'IA et la récompense appliquée
+  pour chaque partie terminée. En mode humain, `moves` contient aussi les
+  coups des deux joueurs dans l'ordre. En mode automatique, `phase` distingue
+  l'entraînement des évaluations avant et après. Le champ `reward` vaut
+  `null` lorsqu'aucune récompense n'est appliquée.
+- Les événements de synthèse donnent les taux de victoire et la qualité de
+  la politique pour les évaluations automatiques. `session_end` indique
+  l'état à la fermeture. Les parties terminées sont écrites au fil de l'eau.
+
+Pour lire un fichier dans le notebook, utilise `json.loads(ligne)` pour
+chaque ligne ou `pandas.read_json(chemin, lines=True)` si pandas est installé.
+Les comparaisons multi-graines lancées par `experiments.py` produisent leurs
+propres CSV et métadonnées dans `results/`.
+
+## Visualiser l'arbre des coups
+
+```bash
+python main.py --human --agent-player 1 --watch
+python main.py --opponent optimal --watch
+```
+
+Avec les commandes Nim sans le sous-programme `play`, le dossier de chaque
+session contient `arbre-initial.svg` et
+`arbre-final.svg`. Les deux partent de la position de départ et représentent
+la politique à l'ouverture et à la fin de la session. En mode humain, ou
+avec `--watch` contre un adversaire automatique, ouvre aussi
+`arbre-en-direct.html` dans un navigateur. La page affiche l'arbre depuis
+la position courante et se rafraîchit chaque seconde pendant la partie.
+`--watch` permet d'attendre avant les coups automatiques. Sans cette option,
+le mode humain affiche les probabilités du dernier coup de l'agent au tour suivant.
+Ces probabilités sont aussi conservées dans le journal des parties humaines.
+
+Chaque flèche indique le retrait et sa probabilité **conditionnelle à la
+position et au joueur indiqués**. Une branche à 0 % reste un coup légal.
+Le signe `?` indique une probabilité inconnue, par exemple pour un choix
+humain. Les couleurs indiquent si la position est gagnante ou perdante en jeu
+optimal pour le joueur au trait. Une bordure en pointillés signale une suite
+masquée. Par défaut, on affiche au plus 8 coups en profondeur et 255 sommets.
+`--tree-depth` modifie la profondeur en session.
+
+Le module s'utilise aussi seul. Le SVG contient les coups légaux même sans
+politique fournie.
+
+```bash
+python move_tree.py --matches 10 --removals 1 3 4 --depth 5 --output arbre.svg
+```
+
+```python
+from pathlib import Path
+
+from move_tree import build_move_tree, write_svg
+
+
+def politique_uniforme(joueur, allumettes, actions):
+    return {action: 1 / len(actions) for action in actions}
+
+
+arbre = build_move_tree(
+    8, removals=(1, 2), current_player=0, policy=politique_uniforme,
+    max_depth=8, max_nodes=255,
+)
+write_svg(Path("arbre.svg"), arbre)
+```
+
+La fonction de politique reçoit le joueur au trait (0 ou 1), le nombre
+d'allumettes et les retraits légaux. Elle renvoie une distribution sur ces
+retraits ou `None` si la politique est inconnue. Les données de l'arbre
+sont aussi accessibles via `arbre.positions` et `arbre.moves`. Des suites
+différentes peuvent mener à la même position, qui apparaît alors plusieurs
+fois dans l'arbre.
+
 ## Dans quel ordre lire le code ?
 
 1. `games/nim.py` : ton moteur existant (retraits de 1 ou 2, dernière prise gagnante).
@@ -128,7 +259,7 @@ La démonstration et la représentation du graphe restent à rédiger dans le no
 ## Suite du projet
 
 Voir `plan.md`. Restent notamment : départs variés, séries multi-graines,
-graphiques, sauvegarde des sessions humaines, auto-jeu, retraits
+graphiques, sauvegarde et rechargement de l'agent, auto-jeu, retraits
 paramétrables, Chomp et morpion, et rédaction du notebook. L'agent accepte des
 états et actions hachables, mais les boucles actuelles sont spécifiques à Nim.
 Les autres jeux devront avoir leurs propres règles, états, récompenses et tables.
@@ -169,6 +300,8 @@ sans remplacer les résultats précédents :
   du code ; `status=complete` indique que la série est terminée.
 - `source/` : copie du code exécuté, car les changements locaux ne sont pas
   nécessairement enregistrés dans un commit.
+- `trees/` contient un SVG par mode et par graine après entraînement, avec
+  l'agent en première position face à son adversaire d'entraînement.
 
 Les taux sont entre 0 et 1 (0.95 = 95 %), les durées en secondes. Le nom du dossier
 et l'horodatage utilisent UTC. Les fichiers de mesures sont réécrits après chaque

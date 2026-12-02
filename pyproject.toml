@@ -2,4 +2,7 @@
 name = "claud-oplus512"
 version = "0.1.0"
 requires-python = ">=3.9"
-dependencies = []
+dependencies = [
+    "ipykernel>=6.31.0",
+    "pillow>=11.3.0",
+]

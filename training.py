@@ -2,6 +2,7 @@
 
 from random import Random
 from games.nim import Nim
+from move_tree import winning_moves
 
 
 def solve_nim(matches):
@@ -11,15 +12,11 @@ def solve_nim(matches):
     Les états dont la liste est vide (dont 0) constituent le noyau du graphe.
     Cette référence correspond aux retraits 1 ou 2 du moteur actuel.
     """
-    winning_actions = [[] for _ in range(matches + 1)]
-    for n in range(1, matches + 1):
-        winning_actions[n] = [a for a in (1, 2)
-                              if a <= n and not winning_actions[n - a]]
-    return winning_actions
+    return winning_moves(matches)
 
 
 def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
-                 human_move=None, show_agent_move=None):
+                 human_move=None, show_agent_move=None, on_move=None, before_turn=None):
     """Retourne le vainqueur et les seules décisions de l'agent.
 
     Aucun score n'est modifié pendant la partie. Les probabilités sont
@@ -29,7 +26,10 @@ def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
     episode = []
     while not game.is_over:
         _, n, _, actions = game.get_state()
-        if game.current_player == agent_player:
+        player = game.current_player
+        if before_turn is not None:
+            before_turn(player, n)
+        if player == agent_player:
             decision = agent.choose(n, actions, rng)
             episode.append(decision)
             action = decision.action
@@ -41,6 +41,8 @@ def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
             choices = reference[n] if opponent == "optimal" else []
             action = rng.choice(choices or actions)
         game.play(action)
+        if on_move is not None:
+            on_move(player, n, action)
     return game.winner, episode
 
 
@@ -56,7 +58,7 @@ def validate(matches, episodes, opponent, agent_player):
 
 
 def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
-          alternate=False):
+          alternate=False, *, on_result=None):
     validate(matches, episodes, opponent, agent_player)
     reference = solve_nim(matches)
     wins = 0
@@ -66,13 +68,16 @@ def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
         winner, episode = play_episode(
             agent, matches, opponent, player, agent.rng, reference)
         won = winner == player
-        agent.learn(episode, 1.0 if won else -1.0)
+        reward = 1.0 if won else -1.0
+        agent.learn(episode, reward)
+        if on_result is not None:
+            on_result(index + 1, player, winner, reward)
         wins += won
     return wins / episodes
 
 
 def evaluate(agent, matches=8, episodes=1000, opponent="random",
-             agent_player=0, seed=100):
+             agent_player=0, seed=100, *, on_result=None):
     """Politique stochastique figée et RNG séparé de l'entraînement.
 
     Même les états inconnus restent absents de la table après cette fonction.
@@ -82,10 +87,12 @@ def evaluate(agent, matches=8, episodes=1000, opponent="random",
     rng = Random(seed)
     reference = solve_nim(matches)
     wins = 0
-    for _ in range(episodes):
+    for index in range(episodes):
         winner, _ = play_episode(
             agent, matches, opponent, agent_player, rng, reference)
         wins += winner == agent_player
+        if on_result is not None:
+            on_result(index + 1, agent_player, winner, None)
     return wins / episodes
 
 

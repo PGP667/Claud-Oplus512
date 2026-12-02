@@ -17,6 +17,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from agents.reinforce import ReinforceAgent
+from move_tree import build_move_tree, make_nim_policy, write_svg
 from training import evaluate, policy_quality, solve_nim, train, validate
 
 ROOT = Path(__file__).resolve().parent
@@ -58,6 +59,8 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
         'dispersion': 'écart-type échantillonnal entre graines, pas intervalle de confiance',
         'python_version': platform.python_version(),
         'platform': platform.platform(),
+        'trees': {'directory': 'trees', 'agent_player': 0, 'max_depth': 8, 'max_nodes': 255,
+                  'opponent': opponent, 'phase': 'after'},
     }
     try:
         metadata['git_head'] = subprocess.check_output(
@@ -69,7 +72,8 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
     # La révision Git ne suffit pas pour des fichiers modifiés/non suivis.
     # Une copie exacte du code exécuté accompagne les données du rapport.
     snapshot = folder / 'source'
-    files = ['agents/reinforce.py', 'games/nim.py', 'training.py', 'experiments.py']
+    files = ['agents/reinforce.py', 'games/nim.py', 'games/rules.py',
+             'training.py', 'experiments.py', 'move_tree.py']
     metadata['source_sha256'] = {}
     for name in files:
         data = (ROOT / name).read_bytes()
@@ -92,6 +96,11 @@ def run_comparison(matches=8, episodes=5000, eval_episodes=1000,
                     start = perf_counter()
                     train(agent, matches, episodes, opponent, 0, alternate=mode == 'alternate')
                     elapsed = perf_counter() - start
+                    policy = make_nim_policy(agent, 0, opponent, reference)
+                    tree = build_move_tree(matches, policy=policy)
+                    label = "Optimal" if opponent == "optimal" else "Aléatoire"
+                    write_svg(folder / 'trees' / f'{mode}_seed_{training_seed}.svg',
+                              tree, player_labels=("Agent", label))
                 quality = policy_quality(agent, matches)
                 for player in (0, 1):
                     for evaluation_opponent in ('random', 'optimal'):
