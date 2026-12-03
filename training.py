@@ -2,6 +2,7 @@
 
 from random import Random
 from games.nim import Nim
+from move_tree import winning_moves
 
 
 def solve_nim(matches):
@@ -17,24 +18,12 @@ def solve_nim(matches):
         A list indexed by match count. Each entry contains the winning legal
         removals for that state under the game's 1-or-2 removal rules.
     """
-    winning_actions = [[] for _ in range(matches + 1)]
-
-    for n in range(1, matches + 1):
-        winning_actions[n] = [a for a in (1, 2)
-                              if a <= n and not winning_actions[n - a]]
-    return winning_actions
+    return winning_moves(matches)
 
 
-def play_episode(agent,
-                 matches,
-                 opponent,
-                 agent_player,
-                 rng,
-                 reference,
-                 *,
-                 human_move=None,
-                 show_agent_move=None):
-    """Play one complete game and collect the agent's sampled decisions.
+def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
+                 human_move=None, show_agent_move=None, on_move=None, before_turn=None):
+    """Play one game and collect the agent's sampled decisions.
 
     The agent's scores are not changed during play. Probabilities are retained
     in each decision so learning can use the policy that generated the action.
@@ -48,6 +37,8 @@ def play_episode(agent,
         reference: Winning-move table, typically returned by ``solve_nim``.
         human_move: Optional callback receiving the state and legal moves.
         show_agent_move: Optional callback receiving the state and chosen move.
+        on_move: Optional callback receiving player, matches, and removal.
+        before_turn: Optional callback receiving player and matches before each turn.
 
     Returns:
         A pair containing the winning player index and the agent's decisions.
@@ -57,7 +48,10 @@ def play_episode(agent,
 
     while not game.is_over:
         _, n, _, actions = game.get_state()
-        if game.current_player == agent_player:
+        player = game.current_player
+        if before_turn is not None:
+            before_turn(player, n)
+        if player == agent_player:
             decision = agent.choose(n, actions, rng)
             episode.append(decision)
             action = decision.action
@@ -69,6 +63,8 @@ def play_episode(agent,
             choices = reference[n] if opponent == "optimal" else []
             action = rng.choice(choices or actions)
         game.play(action)
+        if on_move is not None:
+            on_move(player, n, action)
     return game.winner, episode
 
 
@@ -87,12 +83,8 @@ def validate(matches,
         raise ValueError("Le joueur de l'IA doit être 0 ou 1.")
 
 
-def train(agent,
-          matches=8,
-          episodes=5000,
-          opponent="random",
-          agent_player=0,
-          alternate=False):
+def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
+          alternate=False, *, on_result=None):
     """Train an agent on sampled games and return its training win rate.
 
     If ``alternate`` is true, the agent switches starting position each game,
@@ -105,6 +97,7 @@ def train(agent,
         opponent: Training opponent, either ``"random"`` or ``"optimal"``.
         agent_player: Player index (0 or 1) when roles are fixed.
         alternate: Whether to alternate the agent's player index by game.
+        on_result: Optional callback receiving game number, player, winner, reward.
 
     Returns:
         Fraction of training games won by the agent.
@@ -120,19 +113,17 @@ def train(agent,
             agent, matches, opponent, player, agent.rng, reference)
 
         won = winner == player
-        agent.learn(episode, 1.0 if won else -1.0)
+        reward = 1.0 if won else -1.0
+        agent.learn(episode, reward)
+        if on_result is not None:
+            on_result(index + 1, player, winner, reward)
         wins += won
     return wins / episodes
 
 
-def evaluate(agent,
-             matches=8,
-             episodes=1000,
-             opponent="random",
-             agent_player=0,
-             seed=100):
-
-    """Measure the frozen policy's win rate with an independent random stream.
+def evaluate(agent, matches=8, episodes=1000, opponent="random",
+             agent_player=0, seed=100, *, on_result=None):
+    """Measure the frozen policy using a separate random stream.
 
     Evaluation does not update scores or add previously unseen states to the
     agent's table. Results depend on the opponent, match count, and player role.
@@ -144,6 +135,7 @@ def evaluate(agent,
         opponent: Opponent type, either ``"random"`` or ``"optimal"``.
         agent_player: Player index (0 or 1) assigned to the agent.
         seed: Seed for the evaluation-only random number generator.
+        on_result: Optional callback receiving game number, player, winner, reward.
 
     Returns:
         Fraction of evaluation games won by the agent.
@@ -152,11 +144,12 @@ def evaluate(agent,
     rng = Random(seed)
     reference = solve_nim(matches)
     wins = 0
-
-    for _ in range(episodes):
+    for index in range(episodes):
         winner, _ = play_episode(
             agent, matches, opponent, agent_player, rng, reference)
         wins += winner == agent_player
+        if on_result is not None:
+            on_result(index + 1, agent_player, winner, None)
     return wins / episodes
 
 

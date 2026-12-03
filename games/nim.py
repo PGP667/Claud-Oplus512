@@ -1,3 +1,6 @@
+from games.rules import subtraction_actions
+
+
 class Nim:
     """Represents a game of Nim where players take turns removing matches.
 
@@ -49,10 +52,7 @@ class Nim:
         possible_moves = []
 
         if not self.is_over:
-            possible_moves = [
-                choice for choice in [1, 2]
-                if choice <= self.matches
-            ]
+            possible_moves = list(subtraction_actions(self.matches, (1, 2)))
 
         return [
             self.turn,

@@ -12,3 +12,7 @@ storage/*
 __pycache__
 
 results/
+/results
+/tests
+/tests
+*.lock

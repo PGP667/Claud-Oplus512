@@ -89,8 +89,8 @@ G(n) = il existe a dans A(n) tel que G(n − a) = faux
 - [ ] Établir à la main le tableau des positions de 0 à 8.
 - [ ] Démontrer que, pour S = {1, 2}, les positions perdantes sont les multiples de 3.
 - [ ] Expliquer pourquoi partir d'une position gagnante ne suffit pas : il faut ensuite choisir les bons coups.
-- [ ] Programmer le calcul des positions par ordre croissant de n.
-- [ ] Pour chaque position gagnante, conserver les actions menant à une position perdante.
+- [x] Programmer le calcul des positions par ordre croissant de n.
+- [x] Pour chaque position gagnante, conserver les actions menant à une position perdante.
 - [ ] Si le temps le permet, démontrer la généralisation aux retraits de 1 à k : multiples de k + 1.
 
 ### Graphe et noyau
@@ -307,10 +307,12 @@ Les graphiques et leur analyse restent à réaliser.
 
 Le mode humain est disponible dans le terminal. On peut enchaîner des parties
 avec un agent préentraîné ou neuf et activer l'apprentissage après chaque partie.
-Il reste à documenter quelques parties humaines dans le rapport.
+Chaque lancement de `main.py` produit un journal dans `results/sessions/` avec
+sa configuration et ses résultats, ainsi que les coups pour les parties humaines.
+Il reste à collecter et commenter quelques parties humaines dans le rapport.
 
 Restent à construire : graphiques et analyse des expériences multi-graines, tailles de départ variées,
-sauvegarde des sessions humaines, auto-jeu, retraits paramétrables,
+rechargement de l'agent, auto-jeu, retraits paramétrables,
 Chomp et morpion. Le notebook, les démonstrations et la soutenance restent à rédiger.
 Un essai d'exécution à 10 000 allumettes n'est pas une validation de l'apprentissage.
 
@@ -320,9 +322,13 @@ Un essai d'exécution à 10 000 allumettes n'est pas une validation de l'apprent
 - [ ] Fixer les notations et les règles de départ.
 - [ ] Résoudre à la main les positions de 0 à 8 et dessiner le graphe.
 - [ ] Créer le squelette du notebook avec les sections prévues.
-- [ ] Programmer le moteur et la référence exacte.
-- [ ] Ajouter l'apprentissage, puis lancer une première expérience simple.
-- [ ] Élargir les expériences seulement après vérification de cette première version.
+- [x] Programmer le moteur et la référence exacte.
+- [x] Ajouter l'apprentissage et lancer une première comparaison sur plusieurs graines à 8 allumettes.
+- [x] Ajouter un mode humain et les journaux de session.
+- [ ] Analyser la comparaison déjà sauvegardée et tracer les premiers graphiques.
+- [ ] Évaluer la politique à plusieurs étapes et collecter quelques parties humaines.
+- [ ] Comparer plusieurs tailles et taux d'apprentissage, puis ajouter les retraits paramétrables.
+- [ ] Préparer la démonstration et la soutenance de 15 minutes.
 
 **Critère de réussite proposé :** pouvoir expliquer pourquoi une stratégie gagne, comment l'agent modifie ses choix et dans quelle mesure les résultats expérimentaux se rapprochent de cette stratégie.
 

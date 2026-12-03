@@ -17,6 +17,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from agents.reinforce import ReinforceAgent
+from move_tree import build_move_tree, make_nim_policy, write_svg
 from training import evaluate, policy_quality, solve_nim, train, validate
 
 ROOT = Path(__file__).resolve().parent
@@ -44,7 +45,8 @@ def run_comparison(matches=8,
                    runs=10,
                    seed=0,
                    opponent="random",
-                   output_dir=None):
+                   output_dir=None,
+                   progress_interval=100):
     """Train and evaluate fixed-role and alternating-role agents repeatedly.
 
     Each run is saved in a uniquely named directory with its configuration,
@@ -59,6 +61,7 @@ def run_comparison(matches=8,
         seed: Base seed; each repetition uses the next integer seed.
         opponent: Training opponent, either ``"random"`` or ``"optimal"``.
         output_dir: Parent directory for results; defaults to the project results folder.
+        progress_interval: Number of training games per progress measurement.
 
     Returns:
         Path to the directory containing this comparison's outputs.
@@ -71,6 +74,8 @@ def run_comparison(matches=8,
 
     if type(runs) is not int or runs < 1:
         raise ValueError("Le nombre de répétitions doit être positif.")
+    if type(progress_interval) is not int or progress_interval < 1:
+        raise ValueError("L'intervalle de suivi doit être un entier positif.")
 
     ReinforceAgent(learning_rate, seed)  # Vérifier avant de créer les fichiers.
     created = datetime.now(timezone.utc)
@@ -80,7 +85,8 @@ def run_comparison(matches=8,
     folder.mkdir(parents=True, exist_ok=False)
 
     config = dict(matches=matches, episodes=episodes, eval_episodes=eval_episodes,
-                  learning_rate=learning_rate, runs=runs, seed=seed, opponent=opponent)
+                  learning_rate=learning_rate, runs=runs, seed=seed, opponent=opponent,
+                  progress_interval=progress_interval)
 
     metadata = {
         'run_id': run_id, 'created_at_utc': created.isoformat(),
@@ -91,10 +97,17 @@ def run_comparison(matches=8,
                            'alternate': 'IA première aux indices pairs, seconde aux impairs'},
         'evaluation': 'politique stochastique figée, RNG séparé, 2 rôles x 2 adversaires',
         'evaluation_seed_rule': 'training_seed + 1000000',
+        'training_progress': {
+            'file': 'progress.csv',
+            'interval_episodes': progress_interval,
+            'metrics': 'winrate sur la tranche et cumul depuis le début de l’entraînement',
+        },
         'quality': 'moyenne uniforme de P(coup gagnant) sur les états gagnants 1..N',
         'dispersion': 'écart-type échantillonnal entre graines, pas intervalle de confiance',
         'python_version': platform.python_version(),
         'platform': platform.platform(),
+        'trees': {'directory': 'trees', 'agent_player': 0, 'max_depth': 8, 'max_nodes': 255,
+                  'opponent': opponent, 'phase': 'after'},
     }
     try:
         metadata['git_head'] = subprocess.check_output(
@@ -107,7 +120,8 @@ def run_comparison(matches=8,
     # La révision Git ne suffit pas pour des fichiers modifiés/non suivis.
     # Une copie exacte du code exécuté accompagne les données du rapport.
     snapshot = folder / 'source'
-    files = ['agents/reinforce.py', 'games/nim.py', 'training.py', 'experiments.py']
+    files = ['agents/reinforce.py', 'games/nim.py', 'games/rules.py',
+             'training.py', 'experiments.py', 'move_tree.py']
     metadata['source_sha256'] = {}
     for name in files:
         data = (ROOT / name).read_bytes()
@@ -119,7 +133,7 @@ def run_comparison(matches=8,
     meta_path = folder / 'metadata.json'
     meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n')
 
-    measurements, policies = [], []
+    measurements, policies, progress = [], [], []
     reference = solve_nim(matches)
 
     for repetition in range(runs):
@@ -133,9 +147,40 @@ def run_comparison(matches=8,
 
                 if phase == 'after':
                     start = perf_counter()
-                    train(agent, matches, episodes, opponent, 0, alternate=mode == 'alternate')
-                    elapsed = perf_counter() - start
+                    window = {'start': 1, 'wins': 0, 'cumulative_wins': 0}
 
+                    def record_progress(completed, player, winner, _reward):
+                        window['wins'] += winner == player
+                        if completed % progress_interval and completed != episodes:
+                            return
+
+                        window_episodes = completed - window['start'] + 1
+                        window['cumulative_wins'] += window['wins']
+                        progress.append(dict(
+                            run_id=run_id, seed=training_seed, mode=mode,
+                            matches=matches, training_opponent=opponent,
+                            training_episodes=episodes, episodes_completed=completed,
+                            window_start=window['start'], window_end=completed,
+                            window_episodes=window_episodes, window_wins=window['wins'],
+                            window_win_rate=window['wins'] / window_episodes,
+                            cumulative_wins=window['cumulative_wins'],
+                            cumulative_win_rate=window['cumulative_wins'] / completed,
+                            training_first=(completed if mode == 'fixed'
+                                            else (completed + 1) // 2),
+                            training_second=(0 if mode == 'fixed' else completed // 2),
+                        ))
+                        window['start'] = completed + 1
+                        window['wins'] = 0
+                        write_csv(folder / 'progress.csv', progress)
+
+                    train(agent, matches, episodes, opponent, 0,
+                          alternate=mode == 'alternate', on_result=record_progress)
+                    elapsed = perf_counter() - start
+                    policy = make_nim_policy(agent, 0, opponent, reference)
+                    tree = build_move_tree(matches, policy=policy)
+                    label = "Optimal" if opponent == "optimal" else "Aléatoire"
+                    write_svg(folder / 'trees' / f'{mode}_seed_{training_seed}.svg',
+                              tree, player_labels=("Agent", label))
                 quality = policy_quality(agent, matches)
 
                 for player in (0, 1):
@@ -215,6 +260,8 @@ def main():
     parser.add_argument('--runs', type=int, default=10)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--opponent', choices=('random', 'optimal'), default='random')
+    parser.add_argument('--progress-interval', type=int, default=100,
+                        help='Nombre de parties entre deux mesures du winrate')
     parser.add_argument('--output-dir', type=Path)
     args = parser.parse_args()
     try:
