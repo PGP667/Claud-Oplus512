@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,6 +12,9 @@ from agents.reinforce import ReinforceAgent
 from human_play import play_against_human
 from move_tree import LiveTree, build_move_tree, make_nim_policy, write_svg
 from training import evaluate, play_episode, policy_quality, solve_nim, train
+from games.rules import NimRules
+from training_manager import (latest_session_training, load_training,
+                              resolve_training_path, save_training)
 
 
 def main():
@@ -26,8 +30,6 @@ def main():
         --seed: Random seed used to initialize the agent and evaluations.
         --opponent: Training opponent, either ``random`` or ``optimal``.
         --agent-player: Agent's player position: 0 to start, or 1 to play second.
-        --alternate: Alternate the agent's starting position across training
-            games.
         --human: Start interactive games against a human after optional training.
         --learn-human: Update the agent after each human game; requires
             ``--human``.
@@ -35,6 +37,15 @@ def main():
     if sys.argv[1:2] == ["play"]:
         from play_session import main as play
         play(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["experiment"]:
+        from experiments import main as experiment
+        experiment(sys.argv[2:])
+        return
+    if "--training-player" in sys.argv and ("--name" in sys.argv
+                                              or "--session-name" in sys.argv):
+        from experiments import main as experiment
+        experiment(sys.argv[1:])
         return
 
     parser = argparse.ArgumentParser(description="REINFORCE tabulaire pour Nim",
@@ -47,12 +58,20 @@ def main():
     parser.add_argument("--opponent", choices=("random", "optimal"), default="random")
     parser.add_argument("--agent-player", type=int, choices=(0, 1), default=0,
                         help="0 : l'IA commence ; 1 : l'adversaire commence")
-    parser.add_argument("--alternate", action="store_true",
-                        help="Alterner le rôle de l'IA pendant l'entraînement")
+    parser.add_argument("--training-player", choices=("J1", "J2"),
+                        help="Place du joueur entraîné (remplace --agent-player)")
+    parser.add_argument("--session-name", "--name", dest="session_name",
+                        help="Nom facultatif ajouté au dossier et au journal de session")
     parser.add_argument("--human", action="store_true",
                         help="Jouer contre l'IA après l'entraînement automatique")
     parser.add_argument("--learn-human", action="store_true",
                         help="Mettre à jour l'IA après chaque partie humaine")
+    parser.add_argument("--load-agent", type=Path,
+                        help="Charger un entraînement (sinon dernière session compatible, puis storage/nim-latest.json)")
+    parser.add_argument("--save-agent", type=Path,
+                        help="Copie supplémentaire de l’agent hors du dossier de session")
+    parser.add_argument("--fresh-agent", action="store_true",
+                        help="Ignorer la sauvegarde automatique existante et repartir de zéro")
     parser.add_argument("--log-dir", type=Path,
                         default=Path(__file__).resolve().parent / "results" / "sessions",
                         help="Dossier parent des sessions (journal et arbres)")
@@ -62,6 +81,9 @@ def main():
                         help="Mettre en pause les coups automatiques pour lire l'arbre")
     args = parser.parse_args()
 
+    if args.training_player:
+        args.agent_player = int(args.training_player[1]) - 1
+
     if args.learn_human and not args.human:
         parser.error("--learn-human s'utilise avec --human.")
     if args.tree_depth < 0:
@@ -70,13 +92,33 @@ def main():
         parser.error("Allumettes et nombres de parties doivent être positifs. "
                      "Utilise --human --episodes 0 pour jouer avec un agent neuf.")
 
+    if args.fresh_agent and args.load_agent:
+        parser.error("--fresh-agent et --load-agent ne peuvent pas être utilisés ensemble.")
+    legacy_checkpoint = resolve_training_path("nim-latest")
+    latest_session = latest_session_training(args.log_dir, NimRules(args.matches))
+    checkpoint = (resolve_training_path(args.load_agent) if args.load_agent else
+                  None if args.fresh_agent else latest_session or legacy_checkpoint)
     try:
-        agent = ReinforceAgent(args.learning_rate, args.seed)
+        if checkpoint is not None and checkpoint.exists():
+            agent = load_training(checkpoint, NimRules(args.matches), seed=args.seed,
+                                  learning_rate=args.learning_rate)
+            print(f"Entraînement chargé : {checkpoint} ({agent.games_played} parties cumulées).")
+        elif checkpoint is not None and args.load_agent:
+            parser.error(f"Entraînement introuvable : {checkpoint}")
+        else:
+            agent = ReinforceAgent(args.learning_rate, args.seed)
+            agent.games_played = 0
+            if not args.fresh_agent:
+                print(f"Nouvelle politique ; elle sera conservée dans {checkpoint}.")
     except ValueError as error:
         parser.error(str(error))
 
     started_at = datetime.now(timezone.utc)
     session_id = f"{started_at:%Y%m%dT%H%M%SZ}_{uuid4().hex}"
+    session_name = args.session_name
+    safe_name = re.sub(r"[^A-Za-z0-9._-]+", "-", session_name.strip()).strip(".-_") if session_name else ""
+    if safe_name:
+        session_id = f"{safe_name}_{session_id}"
     folder = args.log_dir / session_id
     folder.mkdir(parents=True, exist_ok=False)
     log_path = folder / "session.jsonl"
@@ -99,9 +141,13 @@ def main():
             entry = dict(event=event, session_id=session_id, **data)
             print(json.dumps(entry, ensure_ascii=False), file=stream)
 
-        config = {name: value for name, value in vars(args).items() if name != "log_dir"}
+        config = {name: str(value) if isinstance(value, Path) else value
+                  for name, value in vars(args).items()
+                  if name not in ("log_dir", "load_agent", "save_agent")}
         record("session_start", schema_version=1, started_at=started_at.isoformat(),
+               session_name=session_name, training_player=args.agent_player + 1,
                mode="human" if args.human else "computer", config=config,
+               training_file=str(checkpoint) if checkpoint else None,
                algorithm="tabular REINFORCE", legal_removals=[1, 2],
                evaluation_seed=None if args.human else args.seed + 100,
                tree_files={"initial": "arbre-initial.svg", "final": "arbre-final.svg",
@@ -118,8 +164,18 @@ def main():
                 view.close()
                 save_tree("arbre-final.svg")
             finally:
-                record("session_end", status=status,
-                       ended_at=datetime.now(timezone.utc).isoformat())
+                try:
+                    session_checkpoint = folder / "training.json"
+                    save_training(agent, session_checkpoint, NimRules(args.matches))
+                    print(f"Entraînement sauvegardé dans la session : {session_checkpoint}")
+                    if args.save_agent:
+                        external_checkpoint = resolve_training_path(args.save_agent)
+                        if external_checkpoint.resolve() != session_checkpoint.resolve():
+                            save_training(agent, external_checkpoint, NimRules(args.matches))
+                            print(f"Copie demandée : {external_checkpoint}")
+                finally:
+                    record("session_end", status=status,
+                           ended_at=datetime.now(timezone.utc).isoformat())
 
 
 def run_session(args, agent, record, view, reference):
@@ -132,8 +188,9 @@ def run_session(args, agent, record, view, reference):
 
     def train_agent():
         rate = train(agent, args.matches, args.episodes, args.opponent,
-                     args.agent_player, alternate=args.alternate,
+                     args.agent_player,
                      on_result=game_logger("training", args.opponent))
+        agent.games_played += args.episodes
         record("training_summary", opponent=args.opponent, games=args.episodes,
                win_rate=rate)
 
@@ -148,15 +205,15 @@ def run_session(args, agent, record, view, reference):
 
     def report(label, phase):
         """Print evaluation results and policy quality under each setup."""
-        print(f"\n{label} (politique stochastique, {args.eval_episodes} parties/adversaire/rôle)")
-        for player in (0, 1):
-            for opponent in ("random", "optimal"):
-                rate = evaluate(agent, args.matches, args.eval_episodes, opponent,
-                                player, args.seed + 100,
-                                on_result=game_logger(phase, opponent))
-                record("evaluation_summary", phase=phase, opponent=opponent,
-                       agent_player=player, games=args.eval_episodes, win_rate=rate)
-                print(f"  IA joueur {player}, contre {opponent:7s} : {rate:.1%}")
+        print(f"\n{label} (joueur {args.agent_player}, politique stochastique, "
+              f"{args.eval_episodes} parties/adversaire)")
+        for opponent in ("random", "optimal"):
+            rate = evaluate(agent, args.matches, args.eval_episodes, opponent,
+                            args.agent_player, args.seed + 100,
+                            on_result=game_logger(phase, opponent))
+            record("evaluation_summary", phase=phase, opponent=opponent,
+                   agent_player=args.agent_player, games=args.eval_episodes, win_rate=rate)
+            print(f"  IA contre {opponent:7s} : {rate:.1%}")
         quality = policy_quality(agent, args.matches)
         record("policy_quality", phase=phase, probability=quality)
         print(f"  P(coup gagnant), moyenne sur les états gagnants : {quality:.1%}")
@@ -164,7 +221,7 @@ def run_session(args, agent, record, view, reference):
     print(f"Nim : {args.matches} allumettes, retraits 1 ou 2, dernière prise gagnante.")
     print(f"IA joueur {args.agent_player}, entraînement contre {args.opponent}.")
     print("Depuis une position perdante, aucune victoire n'est garantie.")
-    print("Mode :", "alternance" if args.alternate else "rôle fixe")
+    print(f"Place fixe de l’IA : joueur {args.agent_player}.")
     report("Avant entraînement", "evaluation_before")
     train_agent()
     report(f"Après {args.episodes} parties d'entraînement", "evaluation_after")

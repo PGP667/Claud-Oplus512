@@ -94,6 +94,7 @@ def play_against_human(agent, matches, agent_player, learn=False, *, record=None
             if learn and episode:
                 reward = 1.0 if agent_won else -1.0
                 agent.learn(episode, reward)
+                agent.games_played = getattr(agent, "games_played", 0) + 1
                 print(f"L'IA a appris de cette partie, récompense {reward:+.0f}.")
             if record is not None:
                 record("game", phase="human", opponent="human", game=game_number,

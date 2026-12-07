@@ -15,13 +15,17 @@ python -m unittest discover -s tests -v
 ```
 
 Si nécessaire, remplacer `python` par `python3` ou `.venv/bin/python`.
-Chaque lancement crée un agent neuf. Les scores ne sont pas encore sauvegardés.
+Le lancement reprend automatiquement le dernier entraînement compatible dans
+`results/sessions/`, puis utilise `storage/nim-latest.json` s’il n’y a pas encore
+de sauvegarde de session. La politique mise à jour est enregistrée dans le dossier
+de résultats de la session, avec une copie supplémentaire à l’emplacement demandé
+par `--save-agent`, si fourni.
+Ajoute `--fresh-agent` pour repartir de zéro ou `--load-agent storage/ma-politique.json`
+pour charger une autre sauvegarde.
 Par défaut, l'IA joue toujours le joueur indiqué (0 commence, 1 joue en second).
-Avec `--alternate`, elle change de rôle à chaque partie, en commençant au rôle
-indiqué. Pour un nombre impair de parties, ce rôle a une partie de plus.
 L'adversaire d'entraînement est fixe : aléatoire par défaut, optimal en option.
-L'évaluation avant/après utilise les deux adversaires et les deux rôles,
-séparément, sans modifier l'agent.
+L'évaluation avant/après utilise les deux adversaires depuis cette même place,
+sans modifier l'agent.
 
 Un essai technique à grande taille est possible :
 
@@ -63,7 +67,7 @@ ou appuie sur Entrée pour quitter. Utilise `--agent-player 0` pour que l'IA
 commence et `--matches 15` pour essayer avec 15 allumettes. Si tu n'utilises pas
 l'environnement virtuel du projet, remplace `.venv/bin/python` par `python3`.
 
-Les progrès du mode humain restent en mémoire jusqu'à la fermeture du programme.
+Les progrès du mode humain sont sauvegardés dans la politique Nim à la fermeture.
 Pour le rapport, il reste à relever quelques parties, en indiquant qui commence,
 la position initiale, les coups et le résultat.
 
@@ -128,7 +132,7 @@ La démonstration et la représentation du graphe restent à rédiger dans le no
 ## Suite du projet
 
 Voir `plan.md`. Restent notamment : départs variés, séries multi-graines,
-graphiques, sauvegarde des sessions humaines, auto-jeu, retraits
+analyse des graphiques, collecte de sessions humaines, auto-jeu, retraits
 paramétrables, Chomp et morpion, et rédaction du notebook. L'agent accepte des
 états et actions hachables, mais les boucles actuelles sont spécifiques à Nim.
 Les autres jeux devront avoir leurs propres règles, états, récompenses et tables.
@@ -141,41 +145,67 @@ Sources :
 La méthode des billes est une inspiration pédagogique ; l'algorithme implémenté
 ici est REINFORCE avec softmax, pas la règle d'ajout/retrait de billes.
 
-## Comparer les rôles et conserver les résultats du rapport
+## Comparer les six entraînements et leurs duels
 
 ```bash
-python main.py --alternate
-python experiments.py --matches 8 --episodes 5000 --runs 10 --eval-episodes 1000
+python main.py experiment --name "Test Nim" --training-player BOTH --matches 8 --episodes 2000 --runs 5 --seed 900 --progress-interval 200
 ```
 
-`main.py` reste une démonstration affichée à l'écran. **`experiments.py` enregistre
-les résultats** : un agent neuf pour chaque mode et chaque graine, avec le même
-budget de parties, le même taux d'apprentissage et le même adversaire. Le mode
-`fixed` commence toujours ; `alternate` commence une partie sur deux. Dix graines
-signifient vingt agents entraînés. L'évaluation reste stochastique et séparée pour
-chaque rôle et chaque adversaire. À 8 allumettes, perdre en second contre un
-adversaire parfait est attendu, même pour une IA parfaite.
+La commande entraîne trois méthodes (contre hasard, joueur optimal et auto-jeu) en J1 puis en J2. `--training-player J1` et `--training-player J2` permettent de ne générer qu'une place. La variante courte `python main.py --name "Test Nim" --training-player J2` lance ces trois méthodes sur J2 avec les paramètres par défaut.
 
-Chaque exécution crée un dossier unique dans `results/` (non ignoré par Git),
-sans remplacer les résultats précédents :
+`Main.ipynb` charge les six datasets, trace l'évolution de l'entraînement, puis simule les duels à partir des politiques finales pour afficher les résultats par place. Ces confrontations sont calculées à l'exécution du notebook, sans CSV de bilan préparé à l'avance. Les agents restent figés pendant les duels. Chaque sous-dossier de modèle contient aussi un JSON rechargeable par graine, dans `agents/`.
 
-- `measurements.csv` : mesures avant/après pour chaque graine, mode, rôle et
-  adversaire, paramètres, nombre de victoires, qualité de politique et durée.
-- `policies.csv` : scores et probabilités finaux de chaque action, visites et
-  comparaison à la référence exacte pour chaque état, mode et graine.
-- `summary.csv` : moyennes et écarts-types entre graines. Un écart-type n'est
-  pas un intervalle de confiance ; il est laissé vide pour une seule graine.
-- `metadata.json` : paramètres, conventions, environnement, état Git et empreintes
-  du code ; `status=complete` indique que la série est terminée.
-- `source/` : copie du code exécuté, car les changements locaux ne sont pas
-  nécessairement enregistrés dans un commit.
+Chaque exécution crée un dossier horodaté dans `results/`, avec six sous-dossiers sous `datasets/` (`J1_random`, `J1_optimal`, `J1_self-play`, puis leurs équivalents J2). Chaque sous-dossier contient les deux CSV :
 
-Les taux sont entre 0 et 1 (0.95 = 95 %), les durées en secondes. Le nom du dossier
-et l'horodatage utilisent UTC. Les fichiers de mesures sont réécrits après chaque
-agent terminé pour conserver les progrès en cas d'interruption. La qualité de
-politique et la durée sont répétées sur les quatre lignes d'évaluation d'un agent :
-ne pas traiter ces lignes comme quatre entraînements indépendants.
+- `progress.csv` : winrate d'entraînement par tranche, cumul, méthode, place et graine.
+- `policies.csv` : probabilités et scores finaux par état, action, méthode, place et graine.
+- `agents/seed_<seed>.json` : politique finale rechargeable pour chaque répétition.
+- `metadata.json` : paramètres du dataset et liste des sauvegardes.
 
-Les graines identiques rendent les essais reproductibles, mais les trajectoires
-peuvent différer entre modes. Le budget est égal en parties, pas nécessairement en
-coups ou en secondes. Ces résultats comparent uniquement les configurations testées.
+Le dossier principal contient les paramètres. Les courbes et les duels sont agrégés à la demande dans le notebook.
+
+Les séries à plusieurs graines montrent la variabilité entre entraînements. Le winrate J2 contre le joueur optimal peut rester à 0 % lorsque celui-ci commence sur une position gagnante, même si l'agent apprend à bien jouer depuis d'autres positions.
+
+## Reprendre un entraînement ou lancer l’auto-jeu
+
+Le gestionnaire `training_manager.py` conserve les scores, les visites, le taux
+d’apprentissage, le jeu et le nombre de parties dans un fichier JSON versionné.
+Les sessions multi-jeux reprennent par défaut la sauvegarde compatible la plus
+récente dans `results/sessions/`, puis utilisent `storage/<jeu>-latest.json` en
+repli. Elles enregistrent l’agent obtenu dans leur propre dossier de résultats.
+`--save-agent` demande aussi une copie à un chemin supplémentaire.
+
+```bash
+python main.py play --game nim --mode self-play --rounds 1000
+python main.py play --game morpion --mode random --rounds 5000 --eval-games 100
+python main.py play --game nim --mode optimal --load-agent storage/nim-latest.json --no-learning --rounds 20
+python main.py play --game chomp --fresh-agent --save-agent storage/chomp-v1.json
+```
+
+En mode `self-play`, l’IA joue à la place choisie contre une copie de sa politique
+figée au début de la partie ; seule la place entraînée apprend. Les modes `random`
+et `optimal` entraînent contre l’adversaire aléatoire
+ou, pour Nim, contre la stratégie parfaite. Le mode `human` reste sans
+apprentissage sauf avec `--learn-human`. `--no-learning` permet de faire jouer
+un entraînement chargé sans le modifier contre ces adversaires ou en auto-jeu.
+Un entraînement ne se charge qu’avec le
+même jeu et les mêmes règles (le nombre de départ de Nim peut changer). Les
+fonctions `load_training`, `save_training` et `list_trainings` sont réutilisables
+depuis les autres modules Python.
+
+## Faire s’affronter deux entraînements
+
+Le mode `duel` charge deux politiques enregistrées pour le même jeu et les mêmes
+règles. Les agents jouent sans apprendre pendant la série ; ils échangent la
+place de départ à chaque partie. Les fichiers d’entraînement ne sont pas modifiés.
+
+```bash
+python main.py play --game nim --mode duel --load-agent storage/nim-hasard.json --opponent-agent storage/nim-optimal.json --matches 8 --rounds 100
+```
+
+Chaque lancement crée un dossier daté dans `results/sessions/`. `matches.csv`
+contient le vainqueur, le premier joueur, le nombre de coups et la liste des
+mouvements de chaque partie. `summary.json` donne le total des victoires et nuls,
+le statut de la série et les deux fichiers comparés. Les deux fichiers JSON des
+agents sont copiés sous `agents/`, pour garder les politiques avec le résultat du
+duel. `session.jsonl` conserve aussi les événements détaillés de la session.
