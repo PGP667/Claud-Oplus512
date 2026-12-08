@@ -35,7 +35,7 @@ def show_move(matches,
 
 
 def play_against_human(agent, matches, agent_player, learn=False, *, record=None,
-                       live_tree=None, pause_agent=False):
+                       live_tree=None, pause_agent=False, removals=(1, 2)):
     """Play repeated games against the agent, with optional learning and recording.
 
     Args:
@@ -58,7 +58,7 @@ def play_against_human(agent, matches, agent_player, learn=False, *, record=None
             def save_move(player, remaining, removal):
                 move = dict(player=player, matches_before=remaining, removal=removal)
                 if player == agent_player:
-                    actions = [action for action in (1, 2) if action <= remaining]
+                    actions = [action for action in removals if action <= remaining]
                     move["probabilities"] = agent.probabilities(remaining, actions)
                 moves.append(move)
 
@@ -82,6 +82,7 @@ def play_against_human(agent, matches, agent_player, learn=False, *, record=None
             winner, episode = play_episode(
                 agent, matches, "human", agent_player, agent.rng, None,
                 human_move=ask_move, show_agent_move=show_move, on_move=save_move,
+                removals=removals,
                 before_turn=show_position if live_tree is not None else None)
             game_number += 1
             agent_won = winner == agent_player

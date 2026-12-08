@@ -5,7 +5,7 @@ from games.nim import Nim
 from move_tree import winning_moves
 
 
-def solve_nim(matches):
+def solve_nim(matches, removals=(1, 2)):
     """Compute winning moves for every match count using dynamic programming.
 
     A move is winning when it leads to a state with no winning response.
@@ -18,10 +18,10 @@ def solve_nim(matches):
         A list indexed by match count. Each entry contains the winning legal
         removals for that state under the game's 1-or-2 removal rules.
     """
-    return winning_moves(matches)
+    return winning_moves(matches, removals)
 
 
-def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
+def play_episode(agent, matches, opponent, agent_player, rng, reference, *, removals=(1, 2),
                  human_move=None, show_agent_move=None, on_move=None, before_turn=None):
     """Play one game and collect the agent's sampled decisions.
 
@@ -43,7 +43,7 @@ def play_episode(agent, matches, opponent, agent_player, rng, reference, *,
     Returns:
         A pair containing the winning player index and the agent's decisions.
     """
-    game = Nim(matches)
+    game = Nim(matches, removals)
     episode = []
 
     while not game.is_over:
@@ -84,7 +84,7 @@ def validate(matches,
 
 
 def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
-          alternate=False, *, on_result=None):
+          alternate=False, *, removals=(1, 2), on_result=None):
     """Train an agent on sampled games and return its training win rate.
 
     If ``alternate`` is true, the agent switches starting position each game,
@@ -103,14 +103,14 @@ def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
         Fraction of training games won by the agent.
     """
     validate(matches, episodes, opponent, agent_player)
-    reference = solve_nim(matches)
+    reference = solve_nim(matches, removals)
     wins = 0
 
     # L’alternance recommence à agent_player à chaque appel de train.
     for index in range(episodes):
         player = (agent_player + index) % 2 if alternate else agent_player
         winner, episode = play_episode(
-            agent, matches, opponent, player, agent.rng, reference)
+            agent, matches, opponent, player, agent.rng, reference, removals=removals)
 
         won = winner == player
         reward = 1.0 if won else -1.0
@@ -122,7 +122,7 @@ def train(agent, matches=8, episodes=5000, opponent="random", agent_player=0,
 
 
 def evaluate(agent, matches=8, episodes=1000, opponent="random",
-             agent_player=0, seed=100, *, on_result=None):
+             agent_player=0, seed=100, *, removals=(1, 2), on_result=None):
     """Measure the frozen policy using a separate random stream.
 
     Evaluation does not update scores or add previously unseen states to the
@@ -142,19 +142,18 @@ def evaluate(agent, matches=8, episodes=1000, opponent="random",
     """
     validate(matches, episodes, opponent, agent_player)
     rng = Random(seed)
-    reference = solve_nim(matches)
+    reference = solve_nim(matches, removals)
     wins = 0
     for index in range(episodes):
         winner, _ = play_episode(
-            agent, matches, opponent, agent_player, rng, reference)
+            agent, matches, opponent, agent_player, rng, reference, removals=removals)
         wins += winner == agent_player
         if on_result is not None:
             on_result(index + 1, agent_player, winner, None)
     return wins / episodes
 
 
-def policy_quality(agent,
-                   matches):
+def policy_quality(agent, matches, removals=(1, 2)):
     """Average the policy's winning-move probability over winning states.
 
     Unvisited states are included and use the agent's default uniform policy.
@@ -168,11 +167,11 @@ def policy_quality(agent,
     Returns:
         Mean probability of selecting a winning move across winning states.
     """
-    reference = solve_nim(matches)
+    reference = solve_nim(matches, removals)
     values = []
 
     for n in range(1, matches + 1):
         if reference[n]:
-            probabilities = agent.probabilities(n, [a for a in (1, 2) if a <= n])
+            probabilities = agent.probabilities(n, [a for a in removals if a <= n])
             values.append(sum(probabilities[a] for a in reference[n]))
     return sum(values) / len(values)

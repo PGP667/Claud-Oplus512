@@ -148,21 +148,24 @@ ici est REINFORCE avec softmax, pas la règle d'ajout/retrait de billes.
 ## Comparer les six entraînements et leurs duels
 
 ```bash
-python main.py experiment --name "Test Nim" --training-player BOTH --matches 8 --episodes 2000 --runs 5 --seed 900 --progress-interval 200
+python main.py experiment --name "Test Nim" --training-player BOTH --matches 8 --episodes 2000 --runs 5 --seed 900
 ```
 
 La commande entraîne trois méthodes (contre hasard, joueur optimal et auto-jeu) en J1 puis en J2. `--training-player J1` et `--training-player J2` permettent de ne générer qu'une place. La variante courte `python main.py --name "Test Nim" --training-player J2` lance ces trois méthodes sur J2 avec les paramètres par défaut.
 
-`Main.ipynb` charge les six datasets, trace l'évolution de l'entraînement, puis simule les duels à partir des politiques finales pour afficher les résultats par place. Ces confrontations sont calculées à l'exécution du notebook, sans CSV de bilan préparé à l'avance. Les agents restent figés pendant les duels. Chaque sous-dossier de modèle contient aussi un JSON rechargeable par graine, dans `agents/`.
+`Main.ipynb` charge les douze datasets de progression (six pour 8 allumettes et six pour 16), trace l'évolution de l'entraînement et lit le CSV des duels à 16 allumettes. Les agents sont restés figés pendant ces duels. Chaque sous-dossier de modèle contient aussi un JSON rechargeable par graine, dans `agents/`.
 
 Chaque exécution crée un dossier horodaté dans `results/`, avec six sous-dossiers sous `datasets/` (`J1_random`, `J1_optimal`, `J1_self-play`, puis leurs équivalents J2). Chaque sous-dossier contient les deux CSV :
 
-- `progress.csv` : winrate d'entraînement par tranche, cumul, méthode, place et graine.
+- `progress.csv` : résultat de chaque partie, winrate cumulé, méthode, place et graine (une ligne par partie).
 - `policies.csv` : probabilités et scores finaux par état, action, méthode, place et graine.
 - `agents/seed_<seed>.json` : politique finale rechargeable pour chaque répétition.
+- `agents/seed_<seed>_tree.svg` : arbre de décisions final de chaque politique, limité à huit coups pour rester lisible.
 - `metadata.json` : paramètres du dataset et liste des sauvegardes.
 
 Le dossier principal contient les paramètres. Les courbes et les duels sont agrégés à la demande dans le notebook.
+
+Le notebook affiche aussi les 1 000 premières parties en coupant les CSV complets, compare la probabilité des coups gagnants par état et montre les arbres de Perfect J1 et Self-play J1. Leurs branches adverses indiquent les coups possibles, sans supposer de stratégie adverse.
 
 Les séries à plusieurs graines montrent la variabilité entre entraînements. Le winrate J2 contre le joueur optimal peut rester à 0 % lorsque celui-ci commence sur une position gagnante, même si l'agent apprend à bien jouer depuis d'autres positions.
 

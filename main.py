@@ -22,6 +22,7 @@ def main():
 
     Command-line options:
         --matches: Starting number of matches in each Nim game.
+        --max-removal: Largest number of matches a player may remove (actions 1..N).
         --episodes: Number of training games. Set to zero with ``--human`` to
             start a new agent without automatic training.
         --eval-episodes: Number of games per opponent and player position in
@@ -51,6 +52,8 @@ def main():
     parser = argparse.ArgumentParser(description="REINFORCE tabulaire pour Nim",
                                      epilog="Mode multi-jeux : python main.py play --help")
     parser.add_argument("--matches", type=int, default=8)
+    parser.add_argument("--max-removal", type=int, default=2,
+                        help="retrait maximal autorisé ; tous les retraits de 1 à N sont permis")
     parser.add_argument("--episodes", type=int, default=5000)
     parser.add_argument("--eval-episodes", type=int, default=1000)
     parser.add_argument("--learning-rate", type=float, default=0.1)
@@ -88,19 +91,21 @@ def main():
         parser.error("--learn-human s'utilise avec --human.")
     if args.tree_depth < 0:
         parser.error("--tree-depth doit être positif ou nul.")
-    if args.matches < 1 or args.eval_episodes < 1 or args.episodes < (0 if args.human else 1):
+    if args.matches < 1 or args.max_removal < 1 or args.eval_episodes < 1 or args.episodes < (0 if args.human else 1):
         parser.error("Allumettes et nombres de parties doivent être positifs. "
                      "Utilise --human --episodes 0 pour jouer avec un agent neuf.")
 
     if args.fresh_agent and args.load_agent:
         parser.error("--fresh-agent et --load-agent ne peuvent pas être utilisés ensemble.")
     legacy_checkpoint = resolve_training_path("nim-latest")
-    latest_session = latest_session_training(args.log_dir, NimRules(args.matches))
+    removals = tuple(range(1, args.max_removal + 1))
+    rules = NimRules(args.matches, removals)
+    latest_session = latest_session_training(args.log_dir, rules)
     checkpoint = (resolve_training_path(args.load_agent) if args.load_agent else
                   None if args.fresh_agent else latest_session or legacy_checkpoint)
     try:
         if checkpoint is not None and checkpoint.exists():
-            agent = load_training(checkpoint, NimRules(args.matches), seed=args.seed,
+            agent = load_training(checkpoint, rules, seed=args.seed,
                                   learning_rate=args.learning_rate)
             print(f"Entraînement chargé : {checkpoint} ({agent.games_played} parties cumulées).")
         elif checkpoint is not None and args.load_agent:
@@ -124,15 +129,15 @@ def main():
     log_path = folder / "session.jsonl"
     print(f"Journal de session : {log_path}")
     opponent = "human" if args.human else args.opponent
-    reference = solve_nim(args.matches)
+    reference = solve_nim(args.matches, removals)
     policy = make_nim_policy(agent, args.agent_player, opponent, reference)
     opponent_label = {"human": "Humain", "random": "Aléatoire", "optimal": "Optimal"}[opponent]
     labels = [opponent_label, opponent_label]
     labels[args.agent_player] = "Agent"
-    view = LiveTree(folder / "arbre-en-direct.html", policy, labels, args.tree_depth)
+    view = LiveTree(folder / "arbre-en-direct.html", policy, labels, args.tree_depth, removals)
 
     def save_tree(name):
-        tree = build_move_tree(args.matches, policy=policy, max_depth=args.tree_depth)
+        tree = build_move_tree(args.matches, removals=removals, policy=policy, max_depth=args.tree_depth)
         write_svg(folder / name, tree, player_labels=labels)
 
     # Une ligne par événement, écrite immédiatement pour garder les parties terminées.
@@ -148,7 +153,7 @@ def main():
                session_name=session_name, training_player=args.agent_player + 1,
                mode="human" if args.human else "computer", config=config,
                training_file=str(checkpoint) if checkpoint else None,
-               algorithm="tabular REINFORCE", legal_removals=[1, 2],
+               algorithm="tabular REINFORCE", legal_removals=list(removals),
                evaluation_seed=None if args.human else args.seed + 100,
                tree_files={"initial": "arbre-initial.svg", "final": "arbre-final.svg",
                            "live": view.path.name if args.human or args.watch else None})
@@ -166,12 +171,12 @@ def main():
             finally:
                 try:
                     session_checkpoint = folder / "training.json"
-                    save_training(agent, session_checkpoint, NimRules(args.matches))
+                    save_training(agent, session_checkpoint, rules)
                     print(f"Entraînement sauvegardé dans la session : {session_checkpoint}")
                     if args.save_agent:
                         external_checkpoint = resolve_training_path(args.save_agent)
                         if external_checkpoint.resolve() != session_checkpoint.resolve():
-                            save_training(agent, external_checkpoint, NimRules(args.matches))
+                            save_training(agent, external_checkpoint, rules)
                             print(f"Copie demandée : {external_checkpoint}")
                 finally:
                     record("session_end", status=status,
@@ -188,7 +193,7 @@ def run_session(args, agent, record, view, reference):
 
     def train_agent():
         rate = train(agent, args.matches, args.episodes, args.opponent,
-                     args.agent_player,
+                     args.agent_player, removals=tuple(range(1, args.max_removal + 1)),
                      on_result=game_logger("training", args.opponent))
         agent.games_played += args.episodes
         record("training_summary", opponent=args.opponent, games=args.episodes,
@@ -201,24 +206,26 @@ def run_session(args, agent, record, view, reference):
         print(f"Arbre en direct (à ouvrir dans le navigateur) : {view.path}")
         return play_against_human(agent, args.matches, args.agent_player,
                                   args.learn_human, record=record, live_tree=view,
-                                  pause_agent=args.watch)
+                                  pause_agent=args.watch,
+                                  removals=tuple(range(1, args.max_removal + 1)))
 
     def report(label, phase):
         """Print evaluation results and policy quality under each setup."""
+        removals = tuple(range(1, args.max_removal + 1))
         print(f"\n{label} (joueur {args.agent_player}, politique stochastique, "
               f"{args.eval_episodes} parties/adversaire)")
         for opponent in ("random", "optimal"):
             rate = evaluate(agent, args.matches, args.eval_episodes, opponent,
-                            args.agent_player, args.seed + 100,
+                            args.agent_player, args.seed + 100, removals=removals,
                             on_result=game_logger(phase, opponent))
             record("evaluation_summary", phase=phase, opponent=opponent,
                    agent_player=args.agent_player, games=args.eval_episodes, win_rate=rate)
             print(f"  IA contre {opponent:7s} : {rate:.1%}")
-        quality = policy_quality(agent, args.matches)
+        quality = policy_quality(agent, args.matches, removals)
         record("policy_quality", phase=phase, probability=quality)
         print(f"  P(coup gagnant), moyenne sur les états gagnants : {quality:.1%}")
 
-    print(f"Nim : {args.matches} allumettes, retraits 1 ou 2, dernière prise gagnante.")
+    print(f"Nim : {args.matches} allumettes, retraits de 1 à {args.max_removal}, dernière prise gagnante.")
     print(f"IA joueur {args.agent_player}, entraînement contre {args.opponent}.")
     print("Depuis une position perdante, aucune victoire n'est garantie.")
     print(f"Place fixe de l’IA : joueur {args.agent_player}.")
@@ -227,7 +234,7 @@ def run_session(args, agent, record, view, reference):
     report(f"Après {args.episodes} parties d'entraînement", "evaluation_after")
     print("\nPremiers états : probabilités, coups gagnants, visites d'entraînement")
     for n in range(1, min(args.matches, 15) + 1):
-        probabilities = agent.probabilities(n, [a for a in (1, 2) if a <= n])
+        probabilities = agent.probabilities(n, [a for a in range(1, args.max_removal + 1) if a <= n])
         formatted = ", ".join(f"retirer {a}: {p:.1%}" for a, p in probabilities.items())
         print(f"  n={n:2d} | {formatted} | {reference[n] or 'position perdante'}"
               f" | visites={agent.visits.get(n, 0)}")
@@ -251,6 +258,7 @@ def watch_game(args, agent, record, view, reference):
 
     winner, _ = play_episode(agent, args.matches, args.opponent, args.agent_player,
                              Random(args.seed + 101), reference,
+                             removals=tuple(range(1, args.max_removal + 1)),
                              before_turn=pause, on_move=show_move)
     outcome = f"Le joueur {winner + 1} a gagné."
     view.update(0, 1 - winner, "Partie de démonstration terminée", outcome)

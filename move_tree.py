@@ -308,15 +308,17 @@ def write_live_view(path: Path, tree: MoveTree, *, title: str, detail: str,
 class LiveTree:
     """Page locale réactualisée à chaque position d'une partie."""
 
-    def __init__(self, path: Path, policy: Policy, labels: Sequence[str], max_depth: int):
+    def __init__(self, path: Path, policy: Policy, labels: Sequence[str], max_depth: int,
+                 removals=(1, 2)):
         self.path = path
         self.policy = policy
         self.labels = labels
         self.max_depth = max_depth
+        self.removals = tuple(removals)
         self.last_view = None
 
     def update(self, matches: int, player: int, title: str, detail: str) -> None:
-        tree = build_move_tree(matches, current_player=player, policy=self.policy,
+        tree = build_move_tree(matches, removals=self.removals, current_player=player, policy=self.policy,
                                max_depth=self.max_depth)
         self.last_view = (tree, title, detail)
         write_live_view(self.path, tree, title=title, detail=detail,

@@ -15,6 +15,7 @@ from uuid import uuid4
 from agents.reinforce import ReinforceAgent
 from games.nim import Nim
 from games.rules import NimRules
+from move_tree import build_move_tree, make_nim_policy, write_svg
 from training import solve_nim, train, validate
 from training_manager import save_training
 
@@ -31,13 +32,26 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def train_self_play(agent, matches, episodes, agent_player, seed, on_result=None):
+def append_csv(path, rows):
+    """Ajoute les résultats d'une graine au CSV de progression."""
+    if not rows:
+        return
+    path = Path(path)
+    write_header = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        if write_header:
+            writer.writeheader()
+        writer.writerows(rows)
+
+
+def train_self_play(agent, matches, episodes, agent_player, seed, removals=(1, 2), on_result=None):
     """Entraîne une place face à une copie de la politique courante."""
     rng = Random(seed)
     wins = 0
     for index in range(episodes):
         opponent = deepcopy(agent)
-        game = Nim(matches)
+        game = Nim(matches, removals)
         episode = []
         while not game.is_over:
             _, state, _, actions = game.get_state()
@@ -59,7 +73,7 @@ def train_self_play(agent, matches, episodes, agent_player, seed, on_result=None
 
 def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
                    seed=0, training_players=(0, 1), name="Nim",
-                   output_dir=None, progress_interval=100, methods=METHODS):
+                   output_dir=None, methods=METHODS, max_removal=2):
     """Train three methods in selected seats and save only learning data."""
     if not training_players or any(player not in (0, 1) for player in training_players):
         raise ValueError("Il faut selectionner J1, J2 ou les deux.")
@@ -69,9 +83,10 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
         validate(matches, episodes, "random", training_player)
     if type(runs) is not int or runs < 1:
         raise ValueError("Le nombre de repetitions doit etre positif.")
-    if type(progress_interval) is not int or progress_interval < 1:
-        raise ValueError("L'intervalle de suivi doit etre un entier positif.")
     ReinforceAgent(learning_rate, seed)
+    if type(max_removal) is not int or max_removal < 1:
+        raise ValueError("Le retrait maximal doit être un entier positif.")
+    removals = tuple(range(1, max_removal + 1))
 
     created = datetime.now(timezone.utc)
     run_id = created.strftime("%Y%m%dT%H%M%S_%fZ") + "_" + uuid4().hex[:8]
@@ -82,7 +97,7 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
     config = dict(name=name, matches=matches, episodes=episodes,
                   learning_rate=learning_rate, runs=runs, seed=seed,
                   methods=list(methods), training_players=list(training_players),
-                  progress_interval=progress_interval)
+                  progress_resolution="one row per training episode", max_removal=max_removal)
     metadata = {
         "run_id": run_id,
         "created_at_utc": created.isoformat(),
@@ -90,7 +105,7 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
         "parameters": config,
         "algorithm": "tabular REINFORCE, softmax, terminal reward, gamma=1, no baseline",
         "rewards": {"win": 1, "loss": -1},
-        "legal_removals": [1, 2],
+        "legal_removals": list(removals),
         "training_methods": {
             "random": "agent trained against a random opponent",
             "optimal": "agent trained against the perfect Nim strategy",
@@ -99,10 +114,11 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
         "training_players": list(training_players),
         "dataset_files": ["progress.csv", "policies.csv"],
         "agent_checkpoint_pattern": "agents/seed_<seed>.json",
+        "agent_tree_pattern": "agents/seed_<seed>_tree.svg",
         "training_progress": {
             "file": "progress.csv",
-            "interval_episodes": progress_interval,
-            "metrics": "window and cumulative win rate for the trained seat",
+            "resolution": "one row per training episode",
+            "metrics": "episode result and cumulative win rate for the trained seat",
         },
         "python_version": platform.python_version(),
         "platform": platform.platform(),
@@ -118,8 +134,7 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
     metadata_path = folder / "metadata.json"
     metadata_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
                              encoding="utf-8")
-    reference = solve_nim(matches)
-    progress_by_model = {}
+    reference = solve_nim(matches, removals)
     policies_by_model = {}
     checkpoints_by_model = {}
     datasets = {}
@@ -130,7 +145,6 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
             agents_dir = dataset / "agents"
             agents_dir.mkdir(parents=True, exist_ok=True)
             datasets[model] = dataset
-            progress_by_model[model] = []
             policies_by_model[model] = []
             checkpoints_by_model[model] = []
 
@@ -141,38 +155,36 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
                 model = (method, training_player)
                 dataset = datasets[model]
                 agent = ReinforceAgent(learning_rate, training_seed)
-                window = {"start": 1, "wins": 0, "cumulative_wins": 0}
+                progress_rows = []
+                cumulative_wins = 0
 
                 def record_progress(completed, player, winner, _reward):
-                    window["wins"] += winner == player
-                    if completed % progress_interval and completed != episodes:
-                        return
-                    window_episodes = completed - window["start"] + 1
-                    window["cumulative_wins"] += window["wins"]
-                    progress_by_model[model].append(dict(
+                    nonlocal cumulative_wins
+                    won = int(winner == player)
+                    cumulative_wins += won
+                    progress_rows.append(dict(
                         run_id=run_id, seed=training_seed, method=method,
                         matches=matches, training_episodes=episodes,
                         episodes_completed=completed,
-                        window_start=window["start"], window_end=completed,
-                        window_episodes=window_episodes,
-                        window_wins=window["wins"],
-                        window_win_rate=window["wins"] / window_episodes,
-                        cumulative_wins=window["cumulative_wins"],
-                        cumulative_win_rate=window["cumulative_wins"] / completed,
+                        window_start=completed, window_end=completed,
+                        window_episodes=1, window_wins=won,
+                        window_win_rate=won,
+                        cumulative_wins=cumulative_wins,
+                        cumulative_win_rate=cumulative_wins / completed,
                         training_player=training_player))
-                    window["start"] = completed + 1
-                    window["wins"] = 0
-                    write_csv(dataset / "progress.csv", progress_by_model[model])
 
                 if method == "self-play":
                     train_self_play(agent, matches, episodes, training_player,
-                                    training_seed + 500000, record_progress)
+                                    training_seed + 500000, removals, record_progress)
                 else:
                     train(agent, matches, episodes, method, training_player,
+                          removals=removals,
                           on_result=record_progress)
 
+                append_csv(dataset / "progress.csv", progress_rows)
+
                 for state in range(1, matches + 1):
-                    actions = [action for action in (1, 2) if action <= state]
+                    actions = [action for action in removals if action <= state]
                     for action, probability in agent.probabilities(state, actions).items():
                         policies_by_model[model].append(dict(
                             run_id=run_id, seed=training_seed, method=method,
@@ -185,8 +197,16 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
                 write_csv(dataset / "policies.csv", policies_by_model[model])
 
                 agent_file = dataset / "agents" / f"seed_{training_seed}.json"
-                save_training(agent, agent_file, NimRules(matches),
+                save_training(agent, agent_file, NimRules(matches, removals),
                               games_played=episodes)
+                # L'arbre montre la politique apprise à la place entraînée.
+                # Les réponses de l'autre joueur restent des possibilités sans probabilité.
+                policy = make_nim_policy(agent, training_player, "human")
+                tree = build_move_tree(matches, removals=removals, policy=policy, max_depth=8,
+                                       max_nodes=255)
+                labels = ("IA", "Adversaire") if training_player == 0 else ("Adversaire", "IA")
+                write_svg(agents_dir / f"seed_{training_seed}_tree.svg", tree,
+                          player_labels=labels)
                 checkpoints_by_model[model].append(f"agents/{agent_file.name}")
                 print(f"J{training_player + 1} / {method} / graine {training_seed} termine.",
                       flush=True)
@@ -198,6 +218,8 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
             "method": method,
             "training_player": f"J{player + 1}",
             "agent_checkpoints": checkpoints_by_model[model],
+            "agent_trees": [path.replace(".json", "_tree.svg")
+                            for path in checkpoints_by_model[model]],
             "parameters": config,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -210,6 +232,7 @@ def run_comparison(matches=8, episodes=5000, learning_rate=0.1, runs=10,
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matches", type=int, default=8)
+    parser.add_argument("--max-removal", type=int, default=2)
     parser.add_argument("--episodes", type=int, default=5000)
     parser.add_argument("--learning-rate", type=float, default=0.1)
     parser.add_argument("--runs", type=int, default=10)
@@ -220,7 +243,6 @@ def main(argv=None):
                         default="BOTH", help="Place(s) à entraîner")
     parser.add_argument("--method", choices=("random", "perfect", "self"), default=None,
                         help="Méthode seule à entraîner")
-    parser.add_argument("--progress-interval", type=int, default=100)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args(argv)
     try:
@@ -230,8 +252,8 @@ def main(argv=None):
                        learning_rate=args.learning_rate, runs=args.runs,
                        seed=args.seed, name=args.name,
                        training_players=training_players,
+                       max_removal=args.max_removal,
                        output_dir=args.output_dir,
-                       progress_interval=args.progress_interval,
                        methods={None: METHODS, "random": ("random",),
                                 "perfect": ("optimal",), "self": ("self-play",)}[args.method])
     except ValueError as error:

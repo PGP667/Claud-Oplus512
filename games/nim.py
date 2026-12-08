@@ -15,13 +15,14 @@ class Nim:
     """
 
     def __init__(self,
-                 initial_matches: int = 10):
+                 initial_matches: int = 10, removals=(1, 2)):
         """Initialize the Nim game.
 
         Args:
             initial_matches (int): The starting number of matches. Defaults to 10.
         """
         self.initial_matches = initial_matches
+        self.removals = tuple(sorted(set(removals)))
         self.reset()
 
     def reset(self):
@@ -52,7 +53,7 @@ class Nim:
         possible_moves = []
 
         if not self.is_over:
-            possible_moves = list(subtraction_actions(self.matches, (1, 2)))
+            possible_moves = list(subtraction_actions(self.matches, self.removals))
 
         return [
             self.turn,
