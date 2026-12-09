@@ -15,3 +15,6 @@ __pycache__
 /tests
 *.lock
 matplot.py
+
+# Arbres SVG générés et déjà intégrés dans Main.ipynb
+results/pas_trees/
