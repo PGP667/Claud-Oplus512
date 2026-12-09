@@ -1,0 +1,148 @@
+{
+  "game": "nim",
+  "initial_matches": 16,
+  "legal_removals": [
+    1,
+    2
+  ],
+  "models": [
+    {
+      "name": "J1_random_seed900",
+      "file": "results/random-j1-15k-16-10_20261204T103103_725417Z_c60299ad/datasets/J1_random/agents/seed_900.json"
+    },
+    {
+      "name": "J1_random_seed901",
+      "file": "results/random-j1-15k-16-10_20261204T103103_725417Z_c60299ad/datasets/J1_random/agents/seed_901.json"
+    },
+    {
+      "name": "J1_optimal_seed900",
+      "file": "results/perfect-j1-15k-16-10_20261204T103156_308426Z_dda2cc88/datasets/J1_optimal/agents/seed_900.json"
+    },
+    {
+      "name": "J1_optimal_seed901",
+      "file": "results/perfect-j1-15k-16-10_20261204T103156_308426Z_dda2cc88/datasets/J1_optimal/agents/seed_901.json"
+    },
+    {
+      "name": "J1_self_play_seed900",
+      "file": "results/self-j1-15k-16-10_20261204T103249_154817Z_b8e22840/datasets/J1_self-play/agents/seed_900.json"
+    },
+    {
+      "name": "J1_self_play_seed901",
+      "file": "results/self-j1-15k-16-10_20261204T103249_154817Z_b8e22840/datasets/J1_self-play/agents/seed_901.json"
+    },
+    {
+      "name": "J2_random_seed900",
+      "file": "results/random-j2-15k-16-10_20261204T103130_905237Z_6c23b1b2/datasets/J2_random/agents/seed_900.json"
+    },
+    {
+      "name": "J2_random_seed901",
+      "file": "results/random-j2-15k-16-10_20261204T103130_905237Z_6c23b1b2/datasets/J2_random/agents/seed_901.json"
+    },
+    {
+      "name": "J2_optimal_seed900",
+      "file": "results/perfect-j2-15k-16-10_20261204T103223_983855Z_194086b3/datasets/J2_optimal/agents/seed_900.json"
+    },
+    {
+      "name": "J2_optimal_seed901",
+      "file": "results/perfect-j2-15k-16-10_20261204T103223_983855Z_194086b3/datasets/J2_optimal/agents/seed_901.json"
+    },
+    {
+      "name": "J2_self_play_seed900",
+      "file": "results/self-j2-15k-16-10_20261204T103454_973493Z_89f313f5/datasets/J2_self-play/agents/seed_900.json"
+    },
+    {
+      "name": "J2_self_play_seed901",
+      "file": "results/self-j2-15k-16-10_20261204T103454_973493Z_89f313f5/datasets/J2_self-play/agents/seed_901.json"
+    }
+  ],
+  "duels": 66,
+  "games_per_duel": 10,
+  "total_games": 660,
+  "round_robin_csv": "round_robin.csv",
+  "standings": {
+    "J1_optimal_seed900": {
+      "played": 110,
+      "wins": 85,
+      "losses": 25,
+      "draws": 0,
+      "win_rate": 0.7727272727272727
+    },
+    "J1_self_play_seed901": {
+      "played": 110,
+      "wins": 83,
+      "losses": 27,
+      "draws": 0,
+      "win_rate": 0.7545454545454545
+    },
+    "J1_optimal_seed901": {
+      "played": 110,
+      "wins": 82,
+      "losses": 28,
+      "draws": 0,
+      "win_rate": 0.7454545454545455
+    },
+    "J1_self_play_seed900": {
+      "played": 110,
+      "wins": 79,
+      "losses": 31,
+      "draws": 0,
+      "win_rate": 0.7181818181818181
+    },
+    "J2_self_play_seed900": {
+      "played": 110,
+      "wins": 58,
+      "losses": 52,
+      "draws": 0,
+      "win_rate": 0.5272727272727272
+    },
+    "J2_self_play_seed901": {
+      "played": 110,
+      "wins": 55,
+      "losses": 55,
+      "draws": 0,
+      "win_rate": 0.5
+    },
+    "J1_random_seed900": {
+      "played": 110,
+      "wins": 54,
+      "losses": 56,
+      "draws": 0,
+      "win_rate": 0.4909090909090909
+    },
+    "J2_random_seed901": {
+      "played": 110,
+      "wins": 53,
+      "losses": 57,
+      "draws": 0,
+      "win_rate": 0.4818181818181818
+    },
+    "J2_random_seed900": {
+      "played": 110,
+      "wins": 51,
+      "losses": 59,
+      "draws": 0,
+      "win_rate": 0.4636363636363636
+    },
+    "J1_random_seed901": {
+      "played": 110,
+      "wins": 44,
+      "losses": 66,
+      "draws": 0,
+      "win_rate": 0.4
+    },
+    "J2_optimal_seed900": {
+      "played": 110,
+      "wins": 9,
+      "losses": 101,
+      "draws": 0,
+      "win_rate": 0.08181818181818182
+    },
+    "J2_optimal_seed901": {
+      "played": 110,
+      "wins": 7,
+      "losses": 103,
+      "draws": 0,
+      "win_rate": 0.06363636363636363
+    }
+  }
+}

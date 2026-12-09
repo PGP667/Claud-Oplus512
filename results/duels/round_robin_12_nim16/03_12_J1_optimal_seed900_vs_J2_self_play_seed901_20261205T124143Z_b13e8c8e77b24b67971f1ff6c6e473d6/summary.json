@@ -1,0 +1,22 @@
+{
+  "game": "nim",
+  "games_recorded": 10,
+  "status": "complete",
+  "agents": {
+    "A": {
+      "file": "agents/agent_a.json",
+      "source": "results/perfect-j1-15k-16-10_20261204T103156_308426Z_dda2cc88/datasets/J1_optimal/agents/seed_900.json"
+    },
+    "B": {
+      "file": "agents/agent_b.json",
+      "source": "results/self-j2-15k-16-10_20261204T103454_973493Z_89f313f5/datasets/J2_self-play/agents/seed_901.json"
+    }
+  },
+  "wins": {
+    "IA A (seed_900)": 9,
+    "IA B (seed_901)": 1
+  },
+  "draws": 0,
+  "first_player_alternated": true,
+  "matches_file": "matches.csv"
+}

@@ -1,0 +1,16 @@
+ia,adversaire,winrate_a,games
+J1_random,J1_optimal,0.5,1000
+J1_random,J1_self-play,0.5,1000
+J1_random,J2_random,0.618,1000
+J1_random,J2_optimal,0.892,1000
+J1_random,J2_self-play,0.62,1000
+J1_optimal,J1_self-play,0.5,1000
+J1_optimal,J2_random,0.62,1000
+J1_optimal,J2_optimal,0.842,1000
+J1_optimal,J2_self-play,0.622,1000
+J1_self-play,J2_random,0.62,1000
+J1_self-play,J2_optimal,0.869,1000
+J1_self-play,J2_self-play,0.622,1000
+J2_random,J2_optimal,0.9,1000
+J2_random,J2_self-play,0.482,1000
+J2_optimal,J2_self-play,0.181,1000

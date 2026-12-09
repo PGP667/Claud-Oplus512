@@ -1,0 +1,39 @@
+{
+  "format": "claud-oplus512-training",
+  "schema_version": 1,
+  "game": {
+    "name": "nim",
+    "removals": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "learning_rate": 0.1,
+  "games_played": 15000,
+  "states": [
+    {
+      "state": 5,
+      "scores": [
+        [
+          1,
+          -0.9375726198738062
+        ],
+        [
+          2,
+          -1.4973937165614553
+        ],
+        [
+          3,
+          -1.163510502924209
+        ],
+        [
+          4,
+          3.5984768393594844
+        ]
+      ],
+      "visits": 15000
+    }
+  ]
+}

@@ -37,7 +37,10 @@ class ReinforceAgent:
 
         Args:
             learning_rate: Positive finite step size for policy updates.
-            seed: Seed for the agent's default random number generator.
+            seed: Graine aléatoire : initialise le générateur de nombres
+                pseudo-aléatoires de l'agent. À configuration identique,
+                reprendre la même graine reproduit les mêmes tirages ; changer
+                la graine donne une autre expérience.
 
         Raises:
             ValueError: If ``learning_rate`` is not positive and finite.

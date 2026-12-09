@@ -1,0 +1,21 @@
+{
+  "game": "morpion",
+  "status": "complete",
+  "games": 15000,
+  "mode": "random",
+  "opponent": "adversaire aléatoire",
+  "seed": 420,
+  "learning_rate": 0.1,
+  "agent_player": 1,
+  "results": {
+    "agent_wins": 11842,
+    "draws": 1380,
+    "opponent_wins": 1778
+  },
+  "files": [
+    "progress.csv",
+    "training.json",
+    "session.jsonl",
+    "arbre.html"
+  ]
+}

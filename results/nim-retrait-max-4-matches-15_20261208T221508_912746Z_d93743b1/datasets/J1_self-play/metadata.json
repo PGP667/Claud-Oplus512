@@ -1,0 +1,48 @@
+{
+  "name": "nim-retrait-max-4-matches-15",
+  "method": "self-play",
+  "training_player": "J1",
+  "agent_checkpoints": [
+    "agents/seed_900.json",
+    "agents/seed_901.json",
+    "agents/seed_902.json",
+    "agents/seed_903.json",
+    "agents/seed_904.json",
+    "agents/seed_905.json",
+    "agents/seed_906.json",
+    "agents/seed_907.json",
+    "agents/seed_908.json",
+    "agents/seed_909.json"
+  ],
+  "agent_trees": [
+    "agents/seed_900_tree.svg",
+    "agents/seed_901_tree.svg",
+    "agents/seed_902_tree.svg",
+    "agents/seed_903_tree.svg",
+    "agents/seed_904_tree.svg",
+    "agents/seed_905_tree.svg",
+    "agents/seed_906_tree.svg",
+    "agents/seed_907_tree.svg",
+    "agents/seed_908_tree.svg",
+    "agents/seed_909_tree.svg"
+  ],
+  "parameters": {
+    "name": "nim-retrait-max-4-matches-15",
+    "matches": 15,
+    "episodes": 15000,
+    "learning_rate": 0.1,
+    "runs": 10,
+    "seed": 900,
+    "methods": [
+      "random",
+      "optimal",
+      "self-play"
+    ],
+    "training_players": [
+      0,
+      1
+    ],
+    "progress_resolution": "one row per training episode",
+    "max_removal": 4
+  }
+}

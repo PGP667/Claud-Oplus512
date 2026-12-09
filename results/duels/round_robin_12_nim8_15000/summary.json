@@ -1,0 +1,62 @@
+{
+  "game": "nim",
+  "initial_matches": 8,
+  "policies_frozen": true,
+  "learning_enabled": false,
+  "random_seed": 20261208,
+  "first_player_alternated": true,
+  "models": [
+    {
+      "name": "J1_random_seed900",
+      "file": "results\\random-j1-15k-8-10_20261204T102629_215748Z_5e188d8e\\datasets\\J1_random\\agents\\seed_900.json"
+    },
+    {
+      "name": "J1_random_seed901",
+      "file": "results\\random-j1-15k-8-10_20261204T102629_215748Z_5e188d8e\\datasets\\J1_random\\agents\\seed_901.json"
+    },
+    {
+      "name": "J1_optimal_seed900",
+      "file": "results\\perfect-j1-15k-8-10_20261204T102659_586448Z_4e017c5e\\datasets\\J1_optimal\\agents\\seed_900.json"
+    },
+    {
+      "name": "J1_optimal_seed901",
+      "file": "results\\perfect-j1-15k-8-10_20261204T102659_586448Z_4e017c5e\\datasets\\J1_optimal\\agents\\seed_901.json"
+    },
+    {
+      "name": "J1_self_play_seed900",
+      "file": "results\\self-j1-15k-8-10_20261204T102727_379086Z_44c0ff1e\\datasets\\J1_self-play\\agents\\seed_900.json"
+    },
+    {
+      "name": "J1_self_play_seed901",
+      "file": "results\\self-j1-15k-8-10_20261204T102727_379086Z_44c0ff1e\\datasets\\J1_self-play\\agents\\seed_901.json"
+    },
+    {
+      "name": "J2_random_seed900",
+      "file": "results\\random-j2-15k-8-10_20261204T102644_603353Z_9fa4fda8\\datasets\\J2_random\\agents\\seed_900.json"
+    },
+    {
+      "name": "J2_random_seed901",
+      "file": "results\\random-j2-15k-8-10_20261204T102644_603353Z_9fa4fda8\\datasets\\J2_random\\agents\\seed_901.json"
+    },
+    {
+      "name": "J2_optimal_seed900",
+      "file": "results\\perfect-j2-15k-8-10_20261204T102714_388184Z_4ea875d0\\datasets\\J2_optimal\\agents\\seed_900.json"
+    },
+    {
+      "name": "J2_optimal_seed901",
+      "file": "results\\perfect-j2-15k-8-10_20261204T102714_388184Z_4ea875d0\\datasets\\J2_optimal\\agents\\seed_901.json"
+    },
+    {
+      "name": "J2_self_play_seed900",
+      "file": "results\\self-j2-15k-8-10_20261204T102914_214802Z_7e4d03f6\\datasets\\J2_self-play\\agents\\seed_900.json"
+    },
+    {
+      "name": "J2_self_play_seed901",
+      "file": "results\\self-j2-15k-8-10_20261204T102914_214802Z_7e4d03f6\\datasets\\J2_self-play\\agents\\seed_901.json"
+    }
+  ],
+  "duels": 66,
+  "games_per_duel": 15000,
+  "total_games": 990000,
+  "round_robin_csv": "round_robin.csv"
+}

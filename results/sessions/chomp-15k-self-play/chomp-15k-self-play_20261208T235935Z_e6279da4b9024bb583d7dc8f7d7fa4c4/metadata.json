@@ -1,0 +1,21 @@
+{
+  "game": "chomp",
+  "status": "complete",
+  "games": 15000,
+  "mode": "self-play",
+  "opponent": "copie figée de la politique au début de chaque partie",
+  "seed": 423,
+  "learning_rate": 0.1,
+  "agent_player": 1,
+  "results": {
+    "agent_wins": 10719,
+    "draws": 0,
+    "opponent_wins": 4281
+  },
+  "files": [
+    "progress.csv",
+    "training.json",
+    "session.jsonl",
+    "arbre.html"
+  ]
+}

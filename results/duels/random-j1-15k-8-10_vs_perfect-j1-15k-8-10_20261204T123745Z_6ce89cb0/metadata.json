@@ -1,0 +1,24 @@
+{
+  "name": "random-j1-15k-8-10_vs_perfect-j1-15k-8-10_20261204T123745Z_6ce89cb0",
+  "game": "nim",
+  "initial_matches": 8,
+  "learning_during_matches": false,
+  "games_per_seed_per_seat": 500,
+  "seeds": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909
+  ],
+  "agents": {
+    "A": "random-j1-15k-8-10",
+    "B": "perfect-j1-15k-8-10"
+  },
+  "matches_file": "matches.csv"
+}

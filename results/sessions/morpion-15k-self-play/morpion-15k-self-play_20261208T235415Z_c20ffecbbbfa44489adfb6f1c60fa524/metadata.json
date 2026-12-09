@@ -1,0 +1,21 @@
+{
+  "game": "morpion",
+  "status": "complete",
+  "games": 15000,
+  "mode": "self-play",
+  "opponent": "copie figée de la politique au début de chaque partie",
+  "seed": 422,
+  "learning_rate": 0.1,
+  "agent_player": 1,
+  "results": {
+    "agent_wins": 11994,
+    "draws": 1344,
+    "opponent_wins": 1662
+  },
+  "files": [
+    "progress.csv",
+    "training.json",
+    "session.jsonl",
+    "arbre.html"
+  ]
+}

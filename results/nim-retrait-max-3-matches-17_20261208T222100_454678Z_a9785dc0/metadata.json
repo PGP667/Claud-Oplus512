@@ -1,0 +1,58 @@
+{
+  "run_id": "20261208T222100_454678Z_a9785dc0",
+  "created_at_utc": "2026-12-08T22:21:00.454678+00:00",
+  "status": "complete",
+  "parameters": {
+    "name": "nim-retrait-max-3-matches-17",
+    "matches": 17,
+    "episodes": 15000,
+    "learning_rate": 0.1,
+    "runs": 10,
+    "seed": 900,
+    "methods": [
+      "random",
+      "optimal",
+      "self-play"
+    ],
+    "training_players": [
+      0,
+      1
+    ],
+    "progress_resolution": "one row per training episode",
+    "max_removal": 3
+  },
+  "algorithm": "tabular REINFORCE, softmax, terminal reward, gamma=1, no baseline",
+  "rewards": {
+    "win": 1,
+    "loss": -1
+  },
+  "legal_removals": [
+    1,
+    2,
+    3
+  ],
+  "training_methods": {
+    "random": "agent trained against a random opponent",
+    "optimal": "agent trained against the perfect Nim strategy",
+    "self-play": "agent trained against a frozen copy at each game start"
+  },
+  "training_players": [
+    0,
+    1
+  ],
+  "dataset_files": [
+    "progress.csv",
+    "policies.csv"
+  ],
+  "agent_checkpoint_pattern": "agents/seed_<seed>.json",
+  "agent_tree_pattern": "agents/seed_<seed>_tree.svg",
+  "training_progress": {
+    "file": "progress.csv",
+    "resolution": "one row per training episode",
+    "metrics": "episode result and cumulative win rate for the trained seat"
+  },
+  "python_version": "3.13.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": "e3e03543499f929763c77fed703e1b37854dc165",
+  "git_status": " M Main.ipynb\n M move_tree.py\n?? Main-PK.ipynb\n"
+}

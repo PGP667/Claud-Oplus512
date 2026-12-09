@@ -1,0 +1,154 @@
+{
+  "created_at_utc": "2026-12-07T15:27:14.686500+00:00",
+  "game": "nim",
+  "initial_matches": 16,
+  "legal_removals": [
+    1,
+    2
+  ],
+  "learning_enabled": false,
+  "policies_frozen": true,
+  "random_seed": 20261207,
+  "first_player_alternated": true,
+  "models": [
+    {
+      "name": "J1_random_seed900",
+      "file": "results/random-j1-15k-16-10_20261204T103103_725417Z_c60299ad/datasets/J1_random/agents/seed_900.json"
+    },
+    {
+      "name": "J1_random_seed901",
+      "file": "results/random-j1-15k-16-10_20261204T103103_725417Z_c60299ad/datasets/J1_random/agents/seed_901.json"
+    },
+    {
+      "name": "J1_optimal_seed900",
+      "file": "results/perfect-j1-15k-16-10_20261204T103156_308426Z_dda2cc88/datasets/J1_optimal/agents/seed_900.json"
+    },
+    {
+      "name": "J1_optimal_seed901",
+      "file": "results/perfect-j1-15k-16-10_20261204T103156_308426Z_dda2cc88/datasets/J1_optimal/agents/seed_901.json"
+    },
+    {
+      "name": "J1_self_play_seed900",
+      "file": "results/self-j1-15k-16-10_20261204T103249_154817Z_b8e22840/datasets/J1_self-play/agents/seed_900.json"
+    },
+    {
+      "name": "J1_self_play_seed901",
+      "file": "results/self-j1-15k-16-10_20261204T103249_154817Z_b8e22840/datasets/J1_self-play/agents/seed_901.json"
+    },
+    {
+      "name": "J2_random_seed900",
+      "file": "results/random-j2-15k-16-10_20261204T103130_905237Z_6c23b1b2/datasets/J2_random/agents/seed_900.json"
+    },
+    {
+      "name": "J2_random_seed901",
+      "file": "results/random-j2-15k-16-10_20261204T103130_905237Z_6c23b1b2/datasets/J2_random/agents/seed_901.json"
+    },
+    {
+      "name": "J2_optimal_seed900",
+      "file": "results/perfect-j2-15k-16-10_20261204T103223_983855Z_194086b3/datasets/J2_optimal/agents/seed_900.json"
+    },
+    {
+      "name": "J2_optimal_seed901",
+      "file": "results/perfect-j2-15k-16-10_20261204T103223_983855Z_194086b3/datasets/J2_optimal/agents/seed_901.json"
+    },
+    {
+      "name": "J2_self_play_seed900",
+      "file": "results/self-j2-15k-16-10_20261204T103454_973493Z_89f313f5/datasets/J2_self-play/agents/seed_900.json"
+    },
+    {
+      "name": "J2_self_play_seed901",
+      "file": "results/self-j2-15k-16-10_20261204T103454_973493Z_89f313f5/datasets/J2_self-play/agents/seed_901.json"
+    }
+  ],
+  "duels": 66,
+  "games_per_duel": 15000,
+  "total_games": 990000,
+  "round_robin_csv": "round_robin.csv",
+  "game_results_csv": "games.csv",
+  "standings": {
+    "J1_self_play_seed901": {
+      "played": 165000,
+      "wins": 121291,
+      "losses": 43709,
+      "draws": 0,
+      "win_rate": 0.7350969696969697
+    },
+    "J1_optimal_seed901": {
+      "played": 165000,
+      "wins": 121163,
+      "losses": 43837,
+      "draws": 0,
+      "win_rate": 0.7343212121212122
+    },
+    "J1_self_play_seed900": {
+      "played": 165000,
+      "wins": 121163,
+      "losses": 43837,
+      "draws": 0,
+      "win_rate": 0.7343212121212122
+    },
+    "J1_optimal_seed900": {
+      "played": 165000,
+      "wins": 121103,
+      "losses": 43897,
+      "draws": 0,
+      "win_rate": 0.7339575757575758
+    },
+    "J1_random_seed900": {
+      "played": 165000,
+      "wins": 84406,
+      "losses": 80594,
+      "draws": 0,
+      "win_rate": 0.5115515151515152
+    },
+    "J2_self_play_seed900": {
+      "played": 165000,
+      "wins": 84221,
+      "losses": 80779,
+      "draws": 0,
+      "win_rate": 0.510430303030303
+    },
+    "J2_random_seed901": {
+      "played": 165000,
+      "wins": 83980,
+      "losses": 81020,
+      "draws": 0,
+      "win_rate": 0.508969696969697
+    },
+    "J2_self_play_seed901": {
+      "played": 165000,
+      "wins": 83399,
+      "losses": 81601,
+      "draws": 0,
+      "win_rate": 0.5054484848484848
+    },
+    "J2_random_seed900": {
+      "played": 165000,
+      "wins": 77782,
+      "losses": 87218,
+      "draws": 0,
+      "win_rate": 0.4714060606060606
+    },
+    "J1_random_seed901": {
+      "played": 165000,
+      "wins": 71039,
+      "losses": 93961,
+      "draws": 0,
+      "win_rate": 0.43053939393939394
+    },
+    "J2_optimal_seed900": {
+      "played": 165000,
+      "wins": 10309,
+      "losses": 154691,
+      "draws": 0,
+      "win_rate": 0.06247878787878788
+    },
+    "J2_optimal_seed901": {
+      "played": 165000,
+      "wins": 10144,
+      "losses": 154856,
+      "draws": 0,
+      "win_rate": 0.061478787878787876
+    }
+  }
+}

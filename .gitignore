@@ -11,8 +11,6 @@ storage/*
 # python cache files
 __pycache__
 
-results/
-/results
 /tests
 /tests
 *.lock

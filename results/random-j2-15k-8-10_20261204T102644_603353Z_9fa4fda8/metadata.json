@@ -1,0 +1,59 @@
+{
+  "run_id": "20261204T102644_603353Z_9fa4fda8",
+  "created_at_utc": "2026-12-04T10:26:44.603353+00:00",
+  "status": "complete",
+  "parameters": {
+    "name": "random-j2-15k-8-10",
+    "matches": 8,
+    "episodes": 15000,
+    "learning_rate": 0.1,
+    "runs": 10,
+    "seed": 900,
+    "methods": [
+      "random"
+    ],
+    "training_players": [
+      1
+    ],
+    "progress_interval": 500
+  },
+  "algorithm": "tabular REINFORCE, softmax, terminal reward, gamma=1, no baseline",
+  "rewards": {
+    "win": 1,
+    "loss": -1
+  },
+  "legal_removals": [
+    1,
+    2
+  ],
+  "training_methods": {
+    "random": "agent trained against a random opponent",
+    "optimal": "agent trained against the perfect Nim strategy",
+    "self-play": "agent trained against a frozen copy at each game start"
+  },
+  "training_players": [
+    1
+  ],
+  "dataset_files": [
+    "progress.csv",
+    "policies.csv"
+  ],
+  "agent_checkpoint_pattern": "agents/seed_<seed>.json",
+  "training_progress": {
+    "file": "progress.csv",
+    "interval_episodes": 500,
+    "metrics": "window and cumulative win rate for the trained seat"
+  },
+  "python_version": "3.13.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": "7c2a2db8dc94361a94cee6fd38413dd4bf413177",
+  "git_status": " M .gitignore\n M Main.ipynb\n M README.md\n M experiments.py\n M human_play.py\n M main.py\n M play_session.py\n D results/20261126T100739_226178Z_10b28c2f/measurements.csv\n D results/20261126T100739_226178Z_10b28c2f/metadata.json\n D results/20261126T100739_226178Z_10b28c2f/policies.csv\n D results/20261126T100739_226178Z_10b28c2f/source/agents/reinforce.py\n D results/20261126T100739_226178Z_10b28c2f/source/experiments.py\n D results/20261126T100739_226178Z_10b28c2f/source/games/nim.py\n D results/20261126T100739_226178Z_10b28c2f/source/training.py\n D results/20261126T100739_226178Z_10b28c2f/summary.csv\n D storage/.gitkeep\n?? training_manager.py\n",
+  "source_sha256": {
+    "agents/reinforce.py": "6a57368dc0846d34789095fcfb093d28f1671ba263d9e77c6f0def759c8e931e",
+    "games/nim.py": "48d776fab05ae14c1f4b809772aa6f5268db0456518d47d58fdb901f7ecd94b6",
+    "games/rules.py": "76167a50e44470e2d01e7345dc8d05fa8dd94b9b78df11eb42c8f714749291b9",
+    "training.py": "e4d946639686ec75a4ef7fd78792502ce2ca41a8407ebfa3bac78bf7b54d17f7",
+    "experiments.py": "1add34104fc04bc566f9158c95a2dcd63d021a90aa63564e2c44f91b6a9731be",
+    "training_manager.py": "1cc94ed5cadd1c78bf0b1964c263646f0aac2c0834d86afb54128acb9f9e0d66"
+  }
+}

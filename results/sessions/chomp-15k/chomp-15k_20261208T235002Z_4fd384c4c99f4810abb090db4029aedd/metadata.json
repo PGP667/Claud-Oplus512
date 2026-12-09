@@ -1,0 +1,21 @@
+{
+  "game": "chomp",
+  "status": "complete",
+  "games": 15000,
+  "mode": "random",
+  "opponent": "adversaire aléatoire",
+  "seed": 421,
+  "learning_rate": 0.1,
+  "agent_player": 1,
+  "results": {
+    "agent_wins": 12943,
+    "draws": 0,
+    "opponent_wins": 2057
+  },
+  "files": [
+    "progress.csv",
+    "training.json",
+    "session.jsonl",
+    "arbre.html"
+  ]
+}

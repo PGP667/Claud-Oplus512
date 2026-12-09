@@ -1,0 +1,770 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19825" height="1110" viewBox="0 0 19825 1110" role="img" aria-label="Arbre des coups">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#627489"/></marker></defs>
+<style>text{font:13px system-ui,sans-serif;fill:#162638} .label{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<desc>Vert : position gagnante. Rouge : position perdante. Point d’interrogation : probabilité inconnue. Arbre partiel : oui.</desc>
+<text x="13" y="24">Vert : gagnante · Rouge : perdante · Gris : non évaluée · ? : probabilité inconnue · Pointillés : suite masquée</text>
+<path d="M 9912.5 79 C 9912.5 135.0 4952.5 135.0 4952.5 191" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9912.5 79 C 9912.5 135.0 14872.5 135.0 14872.5 191" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4952.5 219 C 4952.5 275.0 2472.5 275.0 2472.5 331" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4952.5 219 C 4952.5 275.0 7432.5 275.0 7432.5 331" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14872.5 219 C 14872.5 275.0 12392.5 275.0 12392.5 331" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14872.5 219 C 14872.5 275.0 17352.5 275.0 17352.5 331" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2472.5 359 C 2472.5 415.0 1232.5 415.0 1232.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2472.5 359 C 2472.5 415.0 3712.5 415.0 3712.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7432.5 359 C 7432.5 415.0 6192.5 415.0 6192.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7432.5 359 C 7432.5 415.0 8672.5 415.0 8672.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12392.5 359 C 12392.5 415.0 11152.5 415.0 11152.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12392.5 359 C 12392.5 415.0 13632.5 415.0 13632.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17352.5 359 C 17352.5 415.0 16112.5 415.0 16112.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17352.5 359 C 17352.5 415.0 18592.5 415.0 18592.5 471" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1232.5 499 C 1232.5 555.0 612.5 555.0 612.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1232.5 499 C 1232.5 555.0 1852.5 555.0 1852.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3712.5 499 C 3712.5 555.0 3092.5 555.0 3092.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3712.5 499 C 3712.5 555.0 4332.5 555.0 4332.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6192.5 499 C 6192.5 555.0 5572.5 555.0 5572.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6192.5 499 C 6192.5 555.0 6812.5 555.0 6812.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8672.5 499 C 8672.5 555.0 8052.5 555.0 8052.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8672.5 499 C 8672.5 555.0 9292.5 555.0 9292.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11152.5 499 C 11152.5 555.0 10532.5 555.0 10532.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11152.5 499 C 11152.5 555.0 11772.5 555.0 11772.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13632.5 499 C 13632.5 555.0 13012.5 555.0 13012.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13632.5 499 C 13632.5 555.0 14252.5 555.0 14252.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16112.5 499 C 16112.5 555.0 15492.5 555.0 15492.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16112.5 499 C 16112.5 555.0 16732.5 555.0 16732.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18592.5 499 C 18592.5 555.0 17972.5 555.0 17972.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18592.5 499 C 18592.5 555.0 19212.5 555.0 19212.5 611" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 612.5 639 C 612.5 695.0 302.5 695.0 302.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 612.5 639 C 612.5 695.0 922.5 695.0 922.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1852.5 639 C 1852.5 695.0 1542.5 695.0 1542.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1852.5 639 C 1852.5 695.0 2162.5 695.0 2162.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3092.5 639 C 3092.5 695.0 2782.5 695.0 2782.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3092.5 639 C 3092.5 695.0 3402.5 695.0 3402.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4332.5 639 C 4332.5 695.0 4022.5 695.0 4022.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4332.5 639 C 4332.5 695.0 4642.5 695.0 4642.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5572.5 639 C 5572.5 695.0 5262.5 695.0 5262.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5572.5 639 C 5572.5 695.0 5882.5 695.0 5882.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6812.5 639 C 6812.5 695.0 6502.5 695.0 6502.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6812.5 639 C 6812.5 695.0 7122.5 695.0 7122.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8052.5 639 C 8052.5 695.0 7742.5 695.0 7742.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8052.5 639 C 8052.5 695.0 8362.5 695.0 8362.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9292.5 639 C 9292.5 695.0 8982.5 695.0 8982.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9292.5 639 C 9292.5 695.0 9602.5 695.0 9602.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10532.5 639 C 10532.5 695.0 10222.5 695.0 10222.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10532.5 639 C 10532.5 695.0 10842.5 695.0 10842.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11772.5 639 C 11772.5 695.0 11462.5 695.0 11462.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11772.5 639 C 11772.5 695.0 12082.5 695.0 12082.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13012.5 639 C 13012.5 695.0 12702.5 695.0 12702.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13012.5 639 C 13012.5 695.0 13322.5 695.0 13322.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14252.5 639 C 14252.5 695.0 13942.5 695.0 13942.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14252.5 639 C 14252.5 695.0 14562.5 695.0 14562.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15492.5 639 C 15492.5 695.0 15182.5 695.0 15182.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15492.5 639 C 15492.5 695.0 15802.5 695.0 15802.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16732.5 639 C 16732.5 695.0 16422.5 695.0 16422.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16732.5 639 C 16732.5 695.0 17042.5 695.0 17042.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17972.5 639 C 17972.5 695.0 17662.5 695.0 17662.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17972.5 639 C 17972.5 695.0 18282.5 695.0 18282.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19212.5 639 C 19212.5 695.0 18902.5 695.0 18902.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19212.5 639 C 19212.5 695.0 19522.5 695.0 19522.5 751" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 302.5 779 C 302.5 835.0 147.5 835.0 147.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 302.5 779 C 302.5 835.0 457.5 835.0 457.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 922.5 779 C 922.5 835.0 767.5 835.0 767.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 922.5 779 C 922.5 835.0 1077.5 835.0 1077.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1542.5 779 C 1542.5 835.0 1387.5 835.0 1387.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1542.5 779 C 1542.5 835.0 1697.5 835.0 1697.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2162.5 779 C 2162.5 835.0 2007.5 835.0 2007.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2162.5 779 C 2162.5 835.0 2317.5 835.0 2317.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2782.5 779 C 2782.5 835.0 2627.5 835.0 2627.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2782.5 779 C 2782.5 835.0 2937.5 835.0 2937.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3402.5 779 C 3402.5 835.0 3247.5 835.0 3247.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3402.5 779 C 3402.5 835.0 3557.5 835.0 3557.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4022.5 779 C 4022.5 835.0 3867.5 835.0 3867.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4022.5 779 C 4022.5 835.0 4177.5 835.0 4177.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4642.5 779 C 4642.5 835.0 4487.5 835.0 4487.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4642.5 779 C 4642.5 835.0 4797.5 835.0 4797.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5262.5 779 C 5262.5 835.0 5107.5 835.0 5107.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5262.5 779 C 5262.5 835.0 5417.5 835.0 5417.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5882.5 779 C 5882.5 835.0 5727.5 835.0 5727.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5882.5 779 C 5882.5 835.0 6037.5 835.0 6037.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6502.5 779 C 6502.5 835.0 6347.5 835.0 6347.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6502.5 779 C 6502.5 835.0 6657.5 835.0 6657.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7122.5 779 C 7122.5 835.0 6967.5 835.0 6967.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7122.5 779 C 7122.5 835.0 7277.5 835.0 7277.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7742.5 779 C 7742.5 835.0 7587.5 835.0 7587.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7742.5 779 C 7742.5 835.0 7897.5 835.0 7897.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8362.5 779 C 8362.5 835.0 8207.5 835.0 8207.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8362.5 779 C 8362.5 835.0 8517.5 835.0 8517.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8982.5 779 C 8982.5 835.0 8827.5 835.0 8827.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8982.5 779 C 8982.5 835.0 9137.5 835.0 9137.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9602.5 779 C 9602.5 835.0 9447.5 835.0 9447.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9602.5 779 C 9602.5 835.0 9757.5 835.0 9757.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10222.5 779 C 10222.5 835.0 10067.5 835.0 10067.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10222.5 779 C 10222.5 835.0 10377.5 835.0 10377.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10842.5 779 C 10842.5 835.0 10687.5 835.0 10687.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10842.5 779 C 10842.5 835.0 10997.5 835.0 10997.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11462.5 779 C 11462.5 835.0 11307.5 835.0 11307.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11462.5 779 C 11462.5 835.0 11617.5 835.0 11617.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12082.5 779 C 12082.5 835.0 11927.5 835.0 11927.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12082.5 779 C 12082.5 835.0 12237.5 835.0 12237.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12702.5 779 C 12702.5 835.0 12547.5 835.0 12547.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12702.5 779 C 12702.5 835.0 12857.5 835.0 12857.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13322.5 779 C 13322.5 835.0 13167.5 835.0 13167.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13322.5 779 C 13322.5 835.0 13477.5 835.0 13477.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13942.5 779 C 13942.5 835.0 13787.5 835.0 13787.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13942.5 779 C 13942.5 835.0 14097.5 835.0 14097.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14562.5 779 C 14562.5 835.0 14407.5 835.0 14407.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14562.5 779 C 14562.5 835.0 14717.5 835.0 14717.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15182.5 779 C 15182.5 835.0 15027.5 835.0 15027.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15182.5 779 C 15182.5 835.0 15337.5 835.0 15337.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15802.5 779 C 15802.5 835.0 15647.5 835.0 15647.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15802.5 779 C 15802.5 835.0 15957.5 835.0 15957.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16422.5 779 C 16422.5 835.0 16267.5 835.0 16267.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16422.5 779 C 16422.5 835.0 16577.5 835.0 16577.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17042.5 779 C 17042.5 835.0 16887.5 835.0 16887.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17042.5 779 C 17042.5 835.0 17197.5 835.0 17197.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17662.5 779 C 17662.5 835.0 17507.5 835.0 17507.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17662.5 779 C 17662.5 835.0 17817.5 835.0 17817.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18282.5 779 C 18282.5 835.0 18127.5 835.0 18127.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18282.5 779 C 18282.5 835.0 18437.5 835.0 18437.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18902.5 779 C 18902.5 835.0 18747.5 835.0 18747.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18902.5 779 C 18902.5 835.0 19057.5 835.0 19057.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19522.5 779 C 19522.5 835.0 19367.5 835.0 19367.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19522.5 779 C 19522.5 835.0 19677.5 835.0 19677.5 891" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 147.5 919 C 147.5 975.0 70.0 975.0 70.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 147.5 919 C 147.5 975.0 225.0 975.0 225.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 457.5 919 C 457.5 975.0 380.0 975.0 380.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 457.5 919 C 457.5 975.0 535.0 975.0 535.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 767.5 919 C 767.5 975.0 690.0 975.0 690.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 767.5 919 C 767.5 975.0 845.0 975.0 845.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1077.5 919 C 1077.5 975.0 1000.0 975.0 1000.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1077.5 919 C 1077.5 975.0 1155.0 975.0 1155.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1387.5 919 C 1387.5 975.0 1310.0 975.0 1310.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1387.5 919 C 1387.5 975.0 1465.0 975.0 1465.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1697.5 919 C 1697.5 975.0 1620.0 975.0 1620.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 1697.5 919 C 1697.5 975.0 1775.0 975.0 1775.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2007.5 919 C 2007.5 975.0 1930.0 975.0 1930.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2007.5 919 C 2007.5 975.0 2085.0 975.0 2085.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2317.5 919 C 2317.5 975.0 2240.0 975.0 2240.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2317.5 919 C 2317.5 975.0 2395.0 975.0 2395.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2627.5 919 C 2627.5 975.0 2550.0 975.0 2550.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2627.5 919 C 2627.5 975.0 2705.0 975.0 2705.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2937.5 919 C 2937.5 975.0 2860.0 975.0 2860.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 2937.5 919 C 2937.5 975.0 3015.0 975.0 3015.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3247.5 919 C 3247.5 975.0 3170.0 975.0 3170.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3247.5 919 C 3247.5 975.0 3325.0 975.0 3325.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3557.5 919 C 3557.5 975.0 3480.0 975.0 3480.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3557.5 919 C 3557.5 975.0 3635.0 975.0 3635.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3867.5 919 C 3867.5 975.0 3790.0 975.0 3790.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 3867.5 919 C 3867.5 975.0 3945.0 975.0 3945.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4177.5 919 C 4177.5 975.0 4100.0 975.0 4100.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4177.5 919 C 4177.5 975.0 4255.0 975.0 4255.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4487.5 919 C 4487.5 975.0 4410.0 975.0 4410.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4487.5 919 C 4487.5 975.0 4565.0 975.0 4565.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4797.5 919 C 4797.5 975.0 4720.0 975.0 4720.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 4797.5 919 C 4797.5 975.0 4875.0 975.0 4875.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5107.5 919 C 5107.5 975.0 5030.0 975.0 5030.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5107.5 919 C 5107.5 975.0 5185.0 975.0 5185.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5417.5 919 C 5417.5 975.0 5340.0 975.0 5340.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5417.5 919 C 5417.5 975.0 5495.0 975.0 5495.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5727.5 919 C 5727.5 975.0 5650.0 975.0 5650.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 5727.5 919 C 5727.5 975.0 5805.0 975.0 5805.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6037.5 919 C 6037.5 975.0 5960.0 975.0 5960.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6037.5 919 C 6037.5 975.0 6115.0 975.0 6115.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6347.5 919 C 6347.5 975.0 6270.0 975.0 6270.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6347.5 919 C 6347.5 975.0 6425.0 975.0 6425.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6657.5 919 C 6657.5 975.0 6580.0 975.0 6580.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6657.5 919 C 6657.5 975.0 6735.0 975.0 6735.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6967.5 919 C 6967.5 975.0 6890.0 975.0 6890.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 6967.5 919 C 6967.5 975.0 7045.0 975.0 7045.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7277.5 919 C 7277.5 975.0 7200.0 975.0 7200.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7277.5 919 C 7277.5 975.0 7355.0 975.0 7355.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7587.5 919 C 7587.5 975.0 7510.0 975.0 7510.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7587.5 919 C 7587.5 975.0 7665.0 975.0 7665.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7897.5 919 C 7897.5 975.0 7820.0 975.0 7820.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 7897.5 919 C 7897.5 975.0 7975.0 975.0 7975.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8207.5 919 C 8207.5 975.0 8130.0 975.0 8130.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8207.5 919 C 8207.5 975.0 8285.0 975.0 8285.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8517.5 919 C 8517.5 975.0 8440.0 975.0 8440.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8517.5 919 C 8517.5 975.0 8595.0 975.0 8595.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8827.5 919 C 8827.5 975.0 8750.0 975.0 8750.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 8827.5 919 C 8827.5 975.0 8905.0 975.0 8905.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9137.5 919 C 9137.5 975.0 9060.0 975.0 9060.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9137.5 919 C 9137.5 975.0 9215.0 975.0 9215.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9447.5 919 C 9447.5 975.0 9370.0 975.0 9370.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9447.5 919 C 9447.5 975.0 9525.0 975.0 9525.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9757.5 919 C 9757.5 975.0 9680.0 975.0 9680.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 9757.5 919 C 9757.5 975.0 9835.0 975.0 9835.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10067.5 919 C 10067.5 975.0 9990.0 975.0 9990.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10067.5 919 C 10067.5 975.0 10145.0 975.0 10145.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10377.5 919 C 10377.5 975.0 10300.0 975.0 10300.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10377.5 919 C 10377.5 975.0 10455.0 975.0 10455.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10687.5 919 C 10687.5 975.0 10610.0 975.0 10610.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10687.5 919 C 10687.5 975.0 10765.0 975.0 10765.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10997.5 919 C 10997.5 975.0 10920.0 975.0 10920.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 10997.5 919 C 10997.5 975.0 11075.0 975.0 11075.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11307.5 919 C 11307.5 975.0 11230.0 975.0 11230.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11307.5 919 C 11307.5 975.0 11385.0 975.0 11385.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11617.5 919 C 11617.5 975.0 11540.0 975.0 11540.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11617.5 919 C 11617.5 975.0 11695.0 975.0 11695.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11927.5 919 C 11927.5 975.0 11850.0 975.0 11850.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 11927.5 919 C 11927.5 975.0 12005.0 975.0 12005.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12237.5 919 C 12237.5 975.0 12160.0 975.0 12160.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12237.5 919 C 12237.5 975.0 12315.0 975.0 12315.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12547.5 919 C 12547.5 975.0 12470.0 975.0 12470.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12547.5 919 C 12547.5 975.0 12625.0 975.0 12625.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12857.5 919 C 12857.5 975.0 12780.0 975.0 12780.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 12857.5 919 C 12857.5 975.0 12935.0 975.0 12935.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13167.5 919 C 13167.5 975.0 13090.0 975.0 13090.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13167.5 919 C 13167.5 975.0 13245.0 975.0 13245.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13477.5 919 C 13477.5 975.0 13400.0 975.0 13400.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13477.5 919 C 13477.5 975.0 13555.0 975.0 13555.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13787.5 919 C 13787.5 975.0 13710.0 975.0 13710.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 13787.5 919 C 13787.5 975.0 13865.0 975.0 13865.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14097.5 919 C 14097.5 975.0 14020.0 975.0 14020.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14097.5 919 C 14097.5 975.0 14175.0 975.0 14175.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14407.5 919 C 14407.5 975.0 14330.0 975.0 14330.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14407.5 919 C 14407.5 975.0 14485.0 975.0 14485.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14717.5 919 C 14717.5 975.0 14640.0 975.0 14640.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 14717.5 919 C 14717.5 975.0 14795.0 975.0 14795.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15027.5 919 C 15027.5 975.0 14950.0 975.0 14950.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15027.5 919 C 15027.5 975.0 15105.0 975.0 15105.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15337.5 919 C 15337.5 975.0 15260.0 975.0 15260.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15337.5 919 C 15337.5 975.0 15415.0 975.0 15415.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15647.5 919 C 15647.5 975.0 15570.0 975.0 15570.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15647.5 919 C 15647.5 975.0 15725.0 975.0 15725.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15957.5 919 C 15957.5 975.0 15880.0 975.0 15880.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 15957.5 919 C 15957.5 975.0 16035.0 975.0 16035.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16267.5 919 C 16267.5 975.0 16190.0 975.0 16190.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16267.5 919 C 16267.5 975.0 16345.0 975.0 16345.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16577.5 919 C 16577.5 975.0 16500.0 975.0 16500.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16577.5 919 C 16577.5 975.0 16655.0 975.0 16655.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16887.5 919 C 16887.5 975.0 16810.0 975.0 16810.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 16887.5 919 C 16887.5 975.0 16965.0 975.0 16965.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17197.5 919 C 17197.5 975.0 17120.0 975.0 17120.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17197.5 919 C 17197.5 975.0 17275.0 975.0 17275.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17507.5 919 C 17507.5 975.0 17430.0 975.0 17430.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17507.5 919 C 17507.5 975.0 17585.0 975.0 17585.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17817.5 919 C 17817.5 975.0 17740.0 975.0 17740.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 17817.5 919 C 17817.5 975.0 17895.0 975.0 17895.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18127.5 919 C 18127.5 975.0 18050.0 975.0 18050.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18127.5 919 C 18127.5 975.0 18205.0 975.0 18205.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18437.5 919 C 18437.5 975.0 18360.0 975.0 18360.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18437.5 919 C 18437.5 975.0 18515.0 975.0 18515.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18747.5 919 C 18747.5 975.0 18670.0 975.0 18670.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 18747.5 919 C 18747.5 975.0 18825.0 975.0 18825.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19057.5 919 C 19057.5 975.0 18980.0 975.0 18980.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19057.5 919 C 19057.5 975.0 19135.0 975.0 19135.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19367.5 919 C 19367.5 975.0 19290.0 975.0 19290.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19367.5 919 C 19367.5 975.0 19445.0 975.0 19445.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19677.5 919 C 19677.5 975.0 19600.0 975.0 19600.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<path d="M 19677.5 919 C 19677.5 975.0 19755.0 975.0 19755.0 1031" fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text class="label" x="6605.833333333333" y="149.66666666666666" text-anchor="middle">−1 · 100,0%</text>
+<text class="label" x="13219.166666666666" y="149.66666666666666" text-anchor="middle">−2 · 0,0%</text>
+<text class="label" x="3299.1666666666665" y="289.6666666666667" text-anchor="middle">−1 · ?</text>
+<text class="label" x="6605.833333333333" y="289.6666666666667" text-anchor="middle">−2 · ?</text>
+<text class="label" x="13219.166666666666" y="289.6666666666667" text-anchor="middle">−1 · ?</text>
+<text class="label" x="16525.833333333332" y="289.6666666666667" text-anchor="middle">−2 · ?</text>
+<text class="label" x="1645.8333333333333" y="429.6666666666667" text-anchor="middle">−1 · 100,0%</text>
+<text class="label" x="3299.1666666666665" y="429.6666666666667" text-anchor="middle">−2 · 0,0%</text>
+<text class="label" x="6605.833333333333" y="429.6666666666667" text-anchor="middle">−1 · 99,7%</text>
+<text class="label" x="8259.166666666666" y="429.6666666666667" text-anchor="middle">−2 · 0,3%</text>
+<text class="label" x="11565.833333333334" y="429.6666666666667" text-anchor="middle">−1 · 99,7%</text>
+<text class="label" x="13219.166666666666" y="429.6666666666667" text-anchor="middle">−2 · 0,3%</text>
+<text class="label" x="16525.833333333332" y="429.6666666666667" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="18179.166666666668" y="429.6666666666667" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="819.1666666666666" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="1645.8333333333333" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="3299.1666666666665" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="4125.833333333333" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="5779.166666666667" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="6605.833333333333" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="8259.166666666666" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="9085.833333333334" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="10739.166666666666" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="11565.833333333334" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="13219.166666666666" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="14045.833333333334" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="15699.166666666666" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="16525.833333333332" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="18179.166666666668" y="569.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="19005.833333333332" y="569.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="405.8333333333333" y="709.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="819.1666666666666" y="709.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="1645.8333333333333" y="709.6666666666666" text-anchor="middle">−1 · 99,6%</text>
+<text class="label" x="2059.1666666666665" y="709.6666666666666" text-anchor="middle">−2 · 0,4%</text>
+<text class="label" x="2885.8333333333335" y="709.6666666666666" text-anchor="middle">−1 · 99,6%</text>
+<text class="label" x="3299.1666666666665" y="709.6666666666666" text-anchor="middle">−2 · 0,4%</text>
+<text class="label" x="4125.833333333333" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="4539.166666666667" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="5365.833333333333" y="709.6666666666666" text-anchor="middle">−1 · 99,6%</text>
+<text class="label" x="5779.166666666667" y="709.6666666666666" text-anchor="middle">−2 · 0,4%</text>
+<text class="label" x="6605.833333333333" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="7019.166666666667" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="7845.833333333333" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="8259.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="9085.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="9499.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="10325.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 99,6%</text>
+<text class="label" x="10739.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 0,4%</text>
+<text class="label" x="11565.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="11979.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="12805.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="13219.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="14045.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="14459.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="15285.833333333334" y="709.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="15699.166666666666" y="709.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="16525.833333333332" y="709.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="16939.166666666668" y="709.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="17765.833333333332" y="709.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="18179.166666666668" y="709.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="19005.833333333332" y="709.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="19419.166666666668" y="709.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="199.16666666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="405.8333333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="819.1666666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="1025.8333333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="1439.1666666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="1645.8333333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="2059.1666666666665" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="2265.8333333333335" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="2679.1666666666665" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="2885.8333333333335" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="3299.1666666666665" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="3505.8333333333335" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="3919.1666666666665" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="4125.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="4539.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="4745.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="5159.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="5365.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="5779.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="5985.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="6399.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="6605.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="7019.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="7225.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="7639.166666666667" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="7845.833333333333" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="8259.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="8465.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="8879.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="9085.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="9499.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="9705.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="10119.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="10325.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="10739.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="10945.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="11359.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="11565.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="11979.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="12185.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="12599.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="12805.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="13219.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="13425.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="13839.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="14045.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="14459.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="14665.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="15079.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="15285.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="15699.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="15905.833333333334" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="16319.166666666666" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="16525.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="16939.166666666668" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="17145.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="17559.166666666668" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="17765.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="18179.166666666668" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="18385.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="18799.166666666668" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="19005.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="19419.166666666668" y="849.6666666666666" text-anchor="middle">−1 · ?</text>
+<text class="label" x="19625.833333333332" y="849.6666666666666" text-anchor="middle">−2 · ?</text>
+<text class="label" x="95.83333333333333" y="989.6666666666666" text-anchor="middle">−1 · 98,2%</text>
+<text class="label" x="199.16666666666666" y="989.6666666666666" text-anchor="middle">−2 · 1,8%</text>
+<text class="label" x="405.8333333333333" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="509.1666666666667" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="715.8333333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="819.1666666666666" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="1025.8333333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="1129.1666666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="1335.8333333333333" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="1439.1666666666667" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="1645.8333333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="1749.1666666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="1955.8333333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="2059.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="2265.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="2369.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="2575.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="2679.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="2885.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="2989.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="3195.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="3299.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="3505.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="3609.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="3815.8333333333335" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="3919.1666666666665" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="4125.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="4229.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="4435.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="4539.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="4745.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="4849.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="5055.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="5159.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="5365.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="5469.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="5675.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="5779.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="5985.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="6089.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="6295.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="6399.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="6605.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="6709.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="6915.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="7019.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="7225.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="7329.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="7535.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="7639.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="7845.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="7949.166666666667" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="8155.833333333333" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="8259.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="8465.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="8569.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="8775.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="8879.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="9085.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="9189.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="9395.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="9499.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="9705.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="9809.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="10015.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,0%</text>
+<text class="label" x="10119.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 100,0%</text>
+<text class="label" x="10325.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="10429.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="10635.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="10739.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="10945.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="11049.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="11255.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="11359.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="11565.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="11669.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="11875.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="11979.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="12185.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="12289.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="12495.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="12599.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="12805.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="12909.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="13115.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="13219.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="13425.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="13529.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="13735.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="13839.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="14045.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="14149.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="14355.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="14459.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="14665.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="14769.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="14975.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="15079.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="15285.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="15389.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="15595.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="15699.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="15905.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="16009.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="16215.833333333334" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="16319.166666666666" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="16525.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="16629.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="16835.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="16939.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="17145.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="17249.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="17455.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 94,5%</text>
+<text class="label" x="17559.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 5,5%</text>
+<text class="label" x="17765.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="17869.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="18075.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="18179.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="18385.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="18489.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="18695.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 0,1%</text>
+<text class="label" x="18799.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 99,9%</text>
+<text class="label" x="19005.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="19109.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="19315.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 99,9%</text>
+<text class="label" x="19419.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 0,1%</text>
+<text class="label" x="19625.833333333332" y="989.6666666666666" text-anchor="middle">−1 · 98,0%</text>
+<text class="label" x="19729.166666666668" y="989.6666666666666" text-anchor="middle">−2 · 2,0%</text>
+<rect x="9861.5" y="51" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="9912.5" y="69" text-anchor="middle">15 · IA</text>
+<rect x="4901.5" y="191" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="4952.5" y="209" text-anchor="middle">14 · Adversaire</text>
+<rect x="14821.5" y="191" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="14872.5" y="209" text-anchor="middle">13 · Adversaire</text>
+<rect x="2421.5" y="331" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="2472.5" y="349" text-anchor="middle">13 · IA</text>
+<rect x="7381.5" y="331" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="7432.5" y="349" text-anchor="middle">12 · IA</text>
+<rect x="12341.5" y="331" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="12392.5" y="349" text-anchor="middle">12 · IA</text>
+<rect x="17301.5" y="331" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="17352.5" y="349" text-anchor="middle">11 · IA</text>
+<rect x="1181.5" y="471" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="1232.5" y="489" text-anchor="middle">12 · Adversaire</text>
+<rect x="3661.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="3712.5" y="489" text-anchor="middle">11 · Adversaire</text>
+<rect x="6141.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="6192.5" y="489" text-anchor="middle">11 · Adversaire</text>
+<rect x="8621.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="8672.5" y="489" text-anchor="middle">10 · Adversaire</text>
+<rect x="11101.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="11152.5" y="489" text-anchor="middle">11 · Adversaire</text>
+<rect x="13581.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="13632.5" y="489" text-anchor="middle">10 · Adversaire</text>
+<rect x="16061.5" y="471" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="16112.5" y="489" text-anchor="middle">10 · Adversaire</text>
+<rect x="18541.5" y="471" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="18592.5" y="489" text-anchor="middle">9 · Adversaire</text>
+<rect x="561.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="612.5" y="629" text-anchor="middle">11 · IA</text>
+<rect x="1801.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="1852.5" y="629" text-anchor="middle">10 · IA</text>
+<rect x="3041.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="3092.5" y="629" text-anchor="middle">10 · IA</text>
+<rect x="4281.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="4332.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="5521.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="5572.5" y="629" text-anchor="middle">10 · IA</text>
+<rect x="6761.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="6812.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="8001.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="8052.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="9241.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="9292.5" y="629" text-anchor="middle">8 · IA</text>
+<rect x="10481.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="10532.5" y="629" text-anchor="middle">10 · IA</text>
+<rect x="11721.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="11772.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="12961.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="13012.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="14201.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="14252.5" y="629" text-anchor="middle">8 · IA</text>
+<rect x="15441.5" y="611" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="15492.5" y="629" text-anchor="middle">9 · IA</text>
+<rect x="16681.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="16732.5" y="629" text-anchor="middle">8 · IA</text>
+<rect x="17921.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="17972.5" y="629" text-anchor="middle">8 · IA</text>
+<rect x="19161.5" y="611" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="19212.5" y="629" text-anchor="middle">7 · IA</text>
+<rect x="251.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="302.5" y="769" text-anchor="middle">10 · Adversaire</text>
+<rect x="871.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="922.5" y="769" text-anchor="middle">9 · Adversaire</text>
+<rect x="1491.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="1542.5" y="769" text-anchor="middle">9 · Adversaire</text>
+<rect x="2111.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="2162.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="2731.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="2782.5" y="769" text-anchor="middle">9 · Adversaire</text>
+<rect x="3351.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="3402.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="3971.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="4022.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="4591.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="4642.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="5211.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="5262.5" y="769" text-anchor="middle">9 · Adversaire</text>
+<rect x="5831.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="5882.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="6451.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="6502.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="7071.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="7122.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="7691.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="7742.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="8311.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="8362.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="8931.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="8982.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="9551.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="9602.5" y="769" text-anchor="middle">6 · Adversaire</text>
+<rect x="10171.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="10222.5" y="769" text-anchor="middle">9 · Adversaire</text>
+<rect x="10791.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="10842.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="11411.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="11462.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="12031.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="12082.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="12651.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="12702.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="13271.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="13322.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="13891.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="13942.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="14511.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="14562.5" y="769" text-anchor="middle">6 · Adversaire</text>
+<rect x="15131.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="15182.5" y="769" text-anchor="middle">8 · Adversaire</text>
+<rect x="15751.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="15802.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="16371.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="16422.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="16991.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="17042.5" y="769" text-anchor="middle">6 · Adversaire</text>
+<rect x="17611.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="17662.5" y="769" text-anchor="middle">7 · Adversaire</text>
+<rect x="18231.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="18282.5" y="769" text-anchor="middle">6 · Adversaire</text>
+<rect x="18851.5" y="751" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="18902.5" y="769" text-anchor="middle">6 · Adversaire</text>
+<rect x="19471.5" y="751" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="19522.5" y="769" text-anchor="middle">5 · Adversaire</text>
+<rect x="96.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="147.5" y="909" text-anchor="middle">9 · IA</text>
+<rect x="406.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="457.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="716.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="767.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="1026.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="1077.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="1336.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="1387.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="1646.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="1697.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="1956.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="2007.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="2266.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="2317.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="2576.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="2627.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="2886.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="2937.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="3196.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="3247.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="3506.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="3557.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="3816.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="3867.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="4126.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="4177.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="4436.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="4487.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="4746.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="4797.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="5056.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="5107.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="5366.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="5417.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="5676.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="5727.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="5986.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="6037.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="6296.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="6347.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="6606.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="6657.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="6916.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="6967.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="7226.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="7277.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="7536.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="7587.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="7846.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="7897.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="8156.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="8207.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="8466.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="8517.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="8776.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="8827.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="9086.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="9137.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="9396.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="9447.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="9706.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="9757.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="10016.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="10067.5" y="909" text-anchor="middle">8 · IA</text>
+<rect x="10326.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="10377.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="10636.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="10687.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="10946.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="10997.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="11256.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="11307.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="11566.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="11617.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="11876.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="11927.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="12186.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="12237.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="12496.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="12547.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="12806.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="12857.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="13116.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="13167.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="13426.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="13477.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="13736.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="13787.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="14046.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="14097.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="14356.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="14407.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="14666.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="14717.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="14976.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="15027.5" y="909" text-anchor="middle">7 · IA</text>
+<rect x="15286.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="15337.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="15596.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="15647.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="15906.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="15957.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="16216.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="16267.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="16526.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="16577.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="16836.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="16887.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="17146.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="17197.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="17456.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="17507.5" y="909" text-anchor="middle">6 · IA</text>
+<rect x="17766.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="17817.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="18076.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="18127.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="18386.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="18437.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="18696.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="18747.5" y="909" text-anchor="middle">5 · IA</text>
+<rect x="19006.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="19057.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="19316.5" y="891" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a"/><text x="19367.5" y="909" text-anchor="middle">4 · IA</text>
+<rect x="19626.5" y="891" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a"/><text x="19677.5" y="909" text-anchor="middle">3 · IA</text>
+<rect x="19.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="70.0" y="1049" text-anchor="middle">8 · Adversaire</text>
+<rect x="174.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="225.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="329.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="380.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="484.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="535.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="639.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="690.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="794.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="845.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="949.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="1000.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="1104.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="1155.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="1259.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="1310.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="1414.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="1465.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="1569.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="1620.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="1724.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="1775.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="1879.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="1930.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="2034.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="2085.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="2189.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="2240.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="2344.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="2395.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="2499.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="2550.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="2654.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="2705.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="2809.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="2860.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="2964.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="3015.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="3119.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="3170.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="3274.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="3325.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="3429.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="3480.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="3584.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="3635.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="3739.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="3790.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="3894.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="3945.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="4049.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="4100.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="4204.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="4255.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="4359.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="4410.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="4514.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="4565.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="4669.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="4720.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="4824.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="4875.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="4979.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="5030.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="5134.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="5185.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="5289.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="5340.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="5444.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="5495.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="5599.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="5650.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="5754.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="5805.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="5909.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="5960.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="6064.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="6115.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="6219.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="6270.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="6374.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="6425.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="6529.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="6580.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="6684.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="6735.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="6839.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="6890.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="6994.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="7045.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="7149.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="7200.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="7304.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="7355.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="7459.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="7510.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="7614.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="7665.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="7769.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="7820.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="7924.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="7975.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="8079.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="8130.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="8234.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="8285.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="8389.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="8440.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="8544.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="8595.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="8699.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="8750.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="8854.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="8905.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="9009.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="9060.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="9164.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="9215.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="9319.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="9370.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="9474.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="9525.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="9629.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="9680.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="9784.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="9835.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="9939.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="9990.0" y="1049" text-anchor="middle">7 · Adversaire</text>
+<rect x="10094.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="10145.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="10249.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="10300.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="10404.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="10455.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="10559.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="10610.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="10714.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="10765.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="10869.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="10920.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="11024.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="11075.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="11179.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="11230.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="11334.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="11385.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="11489.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="11540.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="11644.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="11695.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="11799.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="11850.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="11954.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="12005.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="12109.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="12160.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="12264.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="12315.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="12419.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="12470.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="12574.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="12625.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="12729.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="12780.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="12884.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="12935.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="13039.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="13090.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="13194.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="13245.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="13349.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="13400.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="13504.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="13555.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="13659.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="13710.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="13814.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="13865.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="13969.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="14020.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="14124.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="14175.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="14279.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="14330.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="14434.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="14485.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="14589.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="14640.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="14744.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="14795.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="14899.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="14950.0" y="1049" text-anchor="middle">6 · Adversaire</text>
+<rect x="15054.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15105.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="15209.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15260.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="15364.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15415.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="15519.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15570.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="15674.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15725.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="15829.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="15880.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="15984.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="16035.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="16139.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="16190.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="16294.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="16345.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="16449.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="16500.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="16604.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="16655.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="16759.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="16810.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="16914.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="16965.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="17069.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="17120.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="17224.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="17275.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="17379.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="17430.0" y="1049" text-anchor="middle">5 · Adversaire</text>
+<rect x="17534.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="17585.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="17689.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="17740.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="17844.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="17895.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="17999.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="18050.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="18154.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="18205.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="18309.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="18360.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="18464.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="18515.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="18619.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="18670.0" y="1049" text-anchor="middle">4 · Adversaire</text>
+<rect x="18774.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="18825.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="18929.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="18980.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="19084.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="19135.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="19239.0" y="1031" width="102" height="28" rx="8" fill="#f9e3dd" stroke="#52647a" stroke-dasharray="4 3"/><text x="19290.0" y="1049" text-anchor="middle">3 · Adversaire</text>
+<rect x="19394.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="19445.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="19549.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="19600.0" y="1049" text-anchor="middle">2 · Adversaire</text>
+<rect x="19704.0" y="1031" width="102" height="28" rx="8" fill="#deefe5" stroke="#52647a" stroke-dasharray="4 3"/><text x="19755.0" y="1049" text-anchor="middle">1 · Adversaire</text>
+</svg>

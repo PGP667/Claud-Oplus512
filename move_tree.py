@@ -149,7 +149,7 @@ def make_nim_policy(agent, agent_player: int, opponent: str, reference=()) -> Po
 
 
 def render_svg(tree: MoveTree, *, player_labels: Sequence[str] = ("J1", "J2")) -> str:
-    """Produit un SVG autonome, avec une colonne par coup joué depuis la racine."""
+    """Produit un SVG autonome, avec la racine en haut et les coups vers le bas."""
     children = [[] for _ in tree.positions]
     for move in tree.moves:
         children[move.parent].append(move.child)
@@ -169,11 +169,15 @@ def render_svg(tree: MoveTree, *, player_labels: Sequence[str] = ("J1", "J2")) -
             stack.append((index, True))
             stack.extend((child, False) for child in reversed(children[index]))
 
-    def point(index):
-        return 64 + 230 * tree.positions[index].depth, 60 + 48 * coordinates[index]
+    span_width = 140 + 155 * (next_leaf - 1)
+    width = max(550, span_width)
+    height = 130 + 140 * max(position.depth for position in tree.positions)
 
-    width = max(550, 136 + 230 * max(position.depth for position in tree.positions))
-    height = 46 + 48 * next_leaf
+    def point(index):
+        return (
+            (width - span_width) / 2 + 70 + 155 * coordinates[index],
+            65 + 140 * tree.positions[index].depth,
+        )
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="Arbre des coups">',
@@ -193,15 +197,15 @@ def render_svg(tree: MoveTree, *, player_labels: Sequence[str] = ("J1", "J2")) -
     for move in tree.moves:
         x0, y0 = point(move.parent)
         x1, y1 = point(move.child)
-        start, end = x0 + 51, x1 - 52
+        start, end = y0 + 14, y1 - 14
         middle = (start + end) / 2
         percent = f"{move.probability:.1%}".replace(".", ",") if move.probability is not None else "?"
         edges.append(
-            f'<path d="M {start} {y0} C {middle} {y0} {middle} {y1} {end} {y1}" '
+            f'<path d="M {x0} {start} C {x0} {middle} {x1} {middle} {x1} {end}" '
             'fill="none" stroke="#627489" stroke-width="1.25" marker-end="url(#arrow)"/>'
         )
         labels.append(
-            f'<text class="label" x="{middle}" y="{(y0 + y1) / 2 - 4}" '
+            f'<text class="label" x="{(x0 + 2 * x1) / 3}" y="{(start + 2 * end) / 3 - 4}" '
             f'text-anchor="middle">{escape(move.label)} · {percent}</text>'
         )
     parts.extend(edges)

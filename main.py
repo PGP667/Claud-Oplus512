@@ -57,7 +57,11 @@ def main():
     parser.add_argument("--episodes", type=int, default=5000)
     parser.add_argument("--eval-episodes", type=int, default=1000)
     parser.add_argument("--learning-rate", type=float, default=0.1)
-    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--seed", type=int, default=0,
+        help=("graine aléatoire : fixe les tirages de l'IA et des évaluations "
+              "pour pouvoir reproduire une expérience (défaut : 0)"),
+    )
     parser.add_argument("--opponent", choices=("random", "optimal"), default="random")
     parser.add_argument("--agent-player", type=int, choices=(0, 1), default=0,
                         help="0 : l'IA commence ; 1 : l'adversaire commence")
