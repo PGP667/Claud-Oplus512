@@ -1,0 +1,29 @@
+{
+  "game": "nim",
+  "matches": 16,
+  "removals": [
+    1,
+    2
+  ],
+  "games_recorded": 1000,
+  "seed": 20261210,
+  "training": {
+    "J1_autojeu_8": {
+      "matches": 8,
+      "episodes": 5000,
+      "checkpoint": "D:\\Github Site ETU\\Claud-Oplus512\\results\\J1-autojeu-8_20261209T082647_530952Z_43d0b706\\datasets\\J1_self-play\\agents\\seed_800.json"
+    },
+    "J2_autojeu_16": {
+      "matches": 16,
+      "episodes": 5000,
+      "checkpoint": "D:\\Github Site ETU\\Claud-Oplus512\\results\\J2-autojeu-16_20261209T082655_035472Z_86405e1f\\datasets\\J2_self-play\\agents\\seed_1600.json"
+    }
+  },
+  "wins": {
+    "J2_autojeu_16": 868,
+    "J1_autojeu_8": 132
+  },
+  "first_player_alternated": false,
+  "first_player": "J1_autojeu_8",
+  "matches_file": "matches.csv"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "J1-autojeu-8",
+  "method": "self-play",
+  "training_player": "J1",
+  "agent_checkpoints": [
+    "agents/seed_800.json"
+  ],
+  "agent_trees": [
+    "agents/seed_800_tree.svg"
+  ],
+  "parameters": {
+    "name": "J1-autojeu-8",
+    "matches": 8,
+    "episodes": 5000,
+    "learning_rate": 0.1,
+    "runs": 1,
+    "seed": 800,
+    "methods": [
+      "self-play"
+    ],
+    "training_players": [
+      0
+    ],
+    "progress_resolution": "one row per training episode",
+    "max_removal": 2
+  }
+}

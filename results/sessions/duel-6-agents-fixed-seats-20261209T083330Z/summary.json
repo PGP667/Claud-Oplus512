@@ -1,0 +1,113 @@
+{
+  "game": "nim",
+  "duel_matches": 16,
+  "removals": [
+    1,
+    2
+  ],
+  "games_per_pairing": 1000,
+  "total_games": 9000,
+  "fixed_seats": {
+    "J1": "always starts",
+    "J2": "always second"
+  },
+  "training": {
+    "J1": {
+      "matches": 8,
+      "episodes": 5000,
+      "methods": [
+        "Random",
+        "Perfect",
+        "Self"
+      ]
+    },
+    "J2": {
+      "matches": 16,
+      "episodes": 5000,
+      "methods": [
+        "Random",
+        "Perfect",
+        "Self"
+      ]
+    },
+    "runs": 1
+  },
+  "pairings": {
+    "Random|Random": {
+      "games": 1000,
+      "J1_wins": 165,
+      "J2_wins": 835,
+      "J1_win_rate": 0.165,
+      "J2_win_rate": 0.835
+    },
+    "Random|Perfect": {
+      "games": 1000,
+      "J1_wins": 886,
+      "J2_wins": 114,
+      "J1_win_rate": 0.886,
+      "J2_win_rate": 0.114
+    },
+    "Random|Self": {
+      "games": 1000,
+      "J1_wins": 132,
+      "J2_wins": 868,
+      "J1_win_rate": 0.132,
+      "J2_win_rate": 0.868
+    },
+    "Perfect|Random": {
+      "games": 1000,
+      "J1_wins": 168,
+      "J2_wins": 832,
+      "J1_win_rate": 0.168,
+      "J2_win_rate": 0.832
+    },
+    "Perfect|Perfect": {
+      "games": 1000,
+      "J1_wins": 846,
+      "J2_wins": 154,
+      "J1_win_rate": 0.846,
+      "J2_win_rate": 0.154
+    },
+    "Perfect|Self": {
+      "games": 1000,
+      "J1_wins": 131,
+      "J2_wins": 869,
+      "J1_win_rate": 0.131,
+      "J2_win_rate": 0.869
+    },
+    "Self|Random": {
+      "games": 1000,
+      "J1_wins": 178,
+      "J2_wins": 822,
+      "J1_win_rate": 0.178,
+      "J2_win_rate": 0.822
+    },
+    "Self|Perfect": {
+      "games": 1000,
+      "J1_wins": 878,
+      "J2_wins": 122,
+      "J1_win_rate": 0.878,
+      "J2_win_rate": 0.122
+    },
+    "Self|Self": {
+      "games": 1000,
+      "J1_wins": 130,
+      "J2_wins": 870,
+      "J1_win_rate": 0.13,
+      "J2_win_rate": 0.87
+    }
+  },
+  "total_wins_by_method": {
+    "J1": {
+      "Random": 1183,
+      "Perfect": 1145,
+      "Self": 1186
+    },
+    "J2": {
+      "Random": 2489,
+      "Perfect": 390,
+      "Self": 2607
+    }
+  },
+  "matches_file": "matches.csv"
+}
