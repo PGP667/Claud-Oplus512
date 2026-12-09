@@ -1,0 +1,29 @@
+{
+  "name": "Duel-J2-16",
+  "method": "optimal",
+  "training_player": "J2",
+  "agent_checkpoints": [
+    "agents/seed_1600.json"
+  ],
+  "agent_trees": [
+    "agents/seed_1600_tree.svg"
+  ],
+  "parameters": {
+    "name": "Duel-J2-16",
+    "matches": 16,
+    "episodes": 5000,
+    "learning_rate": 0.1,
+    "runs": 1,
+    "seed": 1600,
+    "methods": [
+      "random",
+      "optimal",
+      "self-play"
+    ],
+    "training_players": [
+      1
+    ],
+    "progress_resolution": "one row per training episode",
+    "max_removal": 2
+  }
+}
